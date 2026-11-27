@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Пирамида Азбуки — Сивка-Бурка, Вѣщая Каурка</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at center, #26120a 0%, #110704 100%);
+    color: #f3d79b;
+    font-family: "Georgia", "Times New Roman", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 21px;
+    letter-spacing: 0.8px;
+    color: #ffd97d;
+    text-shadow: 0 0 12px rgba(255, 200, 90, 0.4);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .workspace {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 1420px;
+    width: 100%;
+  }
+  .pyramid-box {
+    position: relative;
+    background: rgba(20, 9, 5, 0.85);
+    border: 1px solid #6b4423;
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.75);
+  }
+  #lines-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .row-num {
+    width: 22px;
+    text-align: right;
+    font-size: 13px;
+    color: #b88b4a;
+    margin-right: 6px;
+    font-weight: bold;
+  }
+  .tile {
+    width: 58px;
+    height: 54px;
+    background: linear-gradient(180deg, #5c130d 0%, #380906 100%);
+    border: 1.5px solid #b57c38;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.6), 0 3px 6px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .tile.active {
+    border-color: #fff2b2;
+    box-shadow: 0 0 16px rgba(255, 215, 100, 0.85), inset 0 0 10px rgba(255, 220, 120, 0.4);
+    transform: scale(1.06);
+  }
+  .glyph { font-size: 21px; font-weight: bold; color: #ffdf8e; line-height: 1.1; }
+  .name { font-size: 8.5px; letter-spacing: 0.4px; color: #d8b273; margin-top: 2px; text-transform: uppercase; }
+  .legend-panel {
+    flex: 1;
+    min-width: 390px;
+    max-width: 540px;
+    background: rgba(24, 11, 6, 0.92);
+    border: 1px solid #6b4423;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.75);
+  }
+  .legend-title {
+    font-size: 18px;
+    color: #ffd97d;
+    border-bottom: 1px solid #593618;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .controls { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  button {
+    background: #3d180c;
+    color: #ffe099;
+    border: 1px solid #a86f32;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  button:hover, button.selected { background: #733015; border-color: #ffd97d; }
+  .segment {
+    border-left: 5px solid #fff;
+    background: rgba(45, 20, 11, 0.65);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .segment:hover { background: rgba(70, 32, 16, 0.85); }
+  .seg-header { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+  .swatch { width: 18px; height: 6px; border-radius: 3px; display: inline-block; }
+  .seg-desc { font-size: 12.5px; color: #e6c88a; line-height: 1.4; }
+  .seg-path { font-size: 12px; color: #bfa065; margin-top: 4px; font-family: monospace; }
+</style>
+<style>
+body { padding: 8px 14px !important; }
+h1 { font-size: 18px !important; margin-bottom: 8px !important; }
+.pyramid-box { padding: 12px 18px !important; }
+.row { margin-bottom: 5px !important; gap: 8px !important; }
+.tile { width: 54px !important; height: 44px !important; }
+.glyph { font-size: 18px !important; }
+.name { font-size: 8px !important; }
+#piano-wrap { margin-top: 10px !important; padding-top: 8px !important; }
+#piano-keys div { height: 46px !important; font-size: 9px !important; }
+</style>
+<style>
+.tile.active {
+  background: radial-gradient(circle, #fef08a 0%, #f59e0b 100%) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 26px #fde047, 0 0 10px #ffffff !important;
+  transform: scale(1.12) !important;
+  z-index: 20 !important;
+}
+.tile.active .glyph {
+  color: #1c1008 !important;
+  text-shadow: none !important;
+}
+.tile.active .name {
+  color: #451a03 !important;
+  font-weight: bold !important;
+}
+</style>
+</head>
+<body>
+<h1>«Сивка-Бурка, вѣщая каурка, встань передо мной, какъ листъ передъ травой!»</h1>
+<div class="workspace">
+  <div class="pyramid-box" id="pyramid-box">
+    <svg id="lines-svg"></svg>
+    <div id="pyramid-rows"><div class="row"><div class="row-num">1</div><div class="tile" id="tile-А"><div class="glyph">А</div><div class="name">АЗЪ</div></div></div><div class="row"><div class="row-num">2</div><div class="tile" id="tile-Б"><div class="glyph">Б</div><div class="name">БУКИ</div></div>
+<div class="tile" id="tile-В"><div class="glyph">В</div><div class="name">ВЕДИ</div></div></div><div class="row"><div class="row-num">3</div><div class="tile" id="tile-Г"><div class="glyph">Г</div><div class="name">ГЛАГОЛЬ</div></div>
+<div class="tile" id="tile-Д"><div class="glyph">Д</div><div class="name">ДОБРО</div></div>
+<div class="tile" id="tile-Є"><div class="glyph">Є</div><div class="name">ЕСТЬ</div></div></div><div class="row"><div class="row-num">4</div><div class="tile" id="tile-Ж"><div class="glyph">Ж</div><div class="name">ЖИВИТЕ</div></div>
+<div class="tile" id="tile-З"><div class="glyph">З</div><div class="name">ЗЕМЛЯ</div></div>
+<div class="tile" id="tile-И"><div class="glyph">И</div><div class="name">ИЖЕ</div></div>
+<div class="tile" id="tile-Ї"><div class="glyph">Ї</div><div class="name">И ДЕСЯТ.</div></div></div><div class="row"><div class="row-num">5</div><div class="tile" id="tile-К"><div class="glyph">К</div><div class="name">КАКО</div></div>
+<div class="tile" id="tile-Л"><div class="glyph">Л</div><div class="name">ЛЮДИ</div></div>
+<div class="tile" id="tile-М"><div class="glyph">М</div><div class="name">МЫСЛЕТЕ</div></div>
+<div class="tile" id="tile-Н"><div class="glyph">Н</div><div class="name">НАШЪ</div></div>
+<div class="tile" id="tile-О"><div class="glyph">О</div><div class="name">ОНЪ</div></div></div><div class="row"><div class="row-num">6</div><div class="tile" id="tile-П"><div class="glyph">П</div><div class="name">ПОКОЙ</div></div>
+<div class="tile" id="tile-Р"><div class="glyph">Р</div><div class="name">РЦЫ</div></div>
+<div class="tile" id="tile-С"><div class="glyph">С</div><div class="name">СЛОВО</div></div>
+<div class="tile" id="tile-Т"><div class="glyph">Т</div><div class="name">ТВЕРДО</div></div>
+<div class="tile" id="tile-Оу"><div class="glyph">Оу</div><div class="name">УКЪ</div></div>
+<div class="tile" id="tile-Ф"><div class="glyph">Ф</div><div class="name">ФЕРТЪ</div></div></div><div class="row"><div class="row-num">7</div><div class="tile" id="tile-Х"><div class="glyph">Х</div><div class="name">ХЕРЪ</div></div>
+<div class="tile" id="tile-Ѡ"><div class="glyph">Ѡ</div><div class="name">ОТЪ</div></div>
+<div class="tile" id="tile-Ц"><div class="glyph">Ц</div><div class="name">ЦЫ</div></div>
+<div class="tile" id="tile-Ч"><div class="glyph">Ч</div><div class="name">ЧЕРВЬ</div></div>
+<div class="tile" id="tile-Ш"><div class="glyph">Ш</div><div class="name">ША</div></div>
+<div class="tile" id="tile-Щ"><div class="glyph">Щ</div><div class="name">ШТА</div></div>
+<div class="tile" id="tile-Ъ"><div class="glyph">Ъ</div><div class="name">ЕРЪ</div></div></div><div class="row"><div class="row-num">8</div><div class="tile" id="tile-Ы"><div class="glyph">Ы</div><div class="name">ЕРЫ</div></div>
+<div class="tile" id="tile-Ь"><div class="glyph">Ь</div><div class="name">ЕРЬ</div></div>
+<div class="tile" id="tile-Ѣ"><div class="glyph">Ѣ</div><div class="name">ЯТЬ</div></div>
+<div class="tile" id="tile-Ю"><div class="glyph">Ю</div><div class="name">Ю</div></div>
+<div class="tile" id="tile-Ѧ"><div class="glyph">Ѧ</div><div class="name">ЮС МАЛ.</div></div>
+<div class="tile" id="tile-Ѩ"><div class="glyph">Ѩ</div><div class="name">ЮС ЙОТ.</div></div>
+<div class="tile" id="tile-Ѫ"><div class="glyph">Ѫ</div><div class="name">ЮС БОЛ.</div></div>
+<div class="tile" id="tile-Ѱ"><div class="glyph">Ѱ</div><div class="name">ПСИ</div></div></div><div class="row"><div class="row-num">9</div><div class="tile" id="tile-Р2"><div class="glyph">Р</div><div class="name">СВЕТ</div></div>
+<div class="tile" id="tile-Ѯ"><div class="glyph">Ѯ</div><div class="name">КСИ</div></div>
+<div class="tile" id="tile-Ѳ"><div class="glyph">Ѳ</div><div class="name">ФИТА</div></div>
+<div class="tile" id="tile-Ѵ"><div class="glyph">Ѵ</div><div class="name">ИЖИЦА</div></div>
+<div class="tile" id="tile-†"><div class="glyph">†</div><div class="name">КРЕСТ</div></div>
+<div class="tile" id="tile-Ҁ"><div class="glyph">Ҁ</div><div class="name">КОППА</div></div>
+<div class="tile" id="tile-Џ"><div class="glyph">Џ</div><div class="name">ДЖЕРВЬ</div></div>
+<div class="tile" id="tile-Ѕ"><div class="glyph">Ѕ</div><div class="name">ЗЕЛО</div></div>
+<div class="tile" id="tile-*"><div class="glyph">*</div><div class="name">ПРАВДА</div></div></div></div>
+  
+<div id="piano-wrap" style="margin-top:16px;padding-top:12px;border-top:1px solid #593618;text-align:center"><div id="piano-caption" style="font-size:11.5px;color:#d8b273;margin-bottom:8px">Клавиатура гармонии (432 Гц строй • Ля — Си — До♯ — Ре — Ми — Фа♯ — Ля)</div><div id="piano-keys" style="display:flex;justify-content:center;gap:4px;flex-wrap:wrap"></div></div>
+</div>
+  <div class="legend-panel">
+    <div class="legend-title">Расшифровка маршрутов и цветов по Пирамиде</div>
+    <div class="controls">
+      <button class="selected" onclick="showSegment('all', this)">Показать весь стих</button>
+      <button onclick="animateFull(this)">Провести лучом по буквам</button>
+    </div>
+    <div <div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap"><button type="button" id="v5-ru" class="selected" onclick="v5Lang('ru')">РУС</button><button type="button" id="v5-uk" onclick="v5Lang('uk')">УКР</button><button type="button" id="v5-en" onclick="v5Lang('en')">ENG</button><button type="button" id="v5-quest-btn" onclick="v5ToggleQuest()">Игра: Пройди сам</button><button type="button" id="v5-sound-btn" class="selected" onclick="v5ToggleSound()">Звук 432 Гц: ВКЛ</button>
+<button type="button" id="v8-timbre-btn" class="selected" onclick="v8CycleTimbre()">Тембр: Колокол</button>
+<button type="button" id="v8-info-btn" onclick="v8ToggleInfo()">О гармонии 432 Гц</button></div><div style="display:flex;align-items:center;gap:10px;margin:8px 0;padding:7px 10px;background:rgba(45,20,11,0.75);border:1px solid #a86f32;border-radius:8px"><span style="font-size:12.5px;color:#ffd97d;white-space:nowrap">Темп перезвона:</span><input type="range" id="v15-tempo-slider" min="0.4" max="2.2" step="0.1" value="1.0" style="flex:1;accent-color:#f59e0b;cursor:pointer" oninput="v15SetTempo(this.value)"/><span id="v15-tempo-val" style="font-size:12px;color:#86efac;font-family:monospace;min-width:115px;text-align:right">1.0x (Средний)</span></div>
+<div id="v5-status" style="font-size:12px;color:#86efac;margin-bottom:8px;font-family:monospace">Камертон 432 Гц готов • Нажмите на любую строку или букву Пирамиды</div><div id="v5-quest-box" style="display:none;padding:8px 10px;margin-bottom:10px;background:rgba(14,52,74,0.85);border:1px solid #38bdf8;border-radius:8px;color:#e0f2fe;font-size:13px"></div>
+<div id="v8-info-box" style="display:none;padding:9px 11px;margin-bottom:8px;background:rgba(42,20,10,0.95);border:1px solid #d97706;border-radius:8px;color:#fde68a;font-size:12px;line-height:1.4"></div>
+<div id="legend-list">
+        <div class="segment" style="border-left-color:#cbd5e1" onclick="showSegment('sivka')">
+          <div class="seg-header" style="color:#cbd5e1">
+            <span class="swatch" style="background:#cbd5e1"></span>
+            <span>1. СИВКА</span>
+          </div>
+          <div class="seg-desc">Сивый — серо-дымчатый (укр. сірий / англ. dapple-grey)</div>
+          <div class="seg-path">С → И → В → К → А</div>
+        </div>
+        
+        <div class="segment" style="border-left-color:#a16207" onclick="showSegment('burka')">
+          <div class="seg-header" style="color:#a16207">
+            <span class="swatch" style="background:#a16207"></span>
+            <span>2. БУРКА</span>
+          </div>
+          <div class="seg-desc">Бурый — тёмно-коричневый (укр. бурий / англ. dark brown)</div>
+          <div class="seg-path">Б → Оу → Р → К → А</div>
+        </div>
+        
+        <div class="segment" style="border-left-color:#38bdf8" onclick="showSegment('veshchaya')">
+          <div class="seg-header" style="color:#38bdf8">
+            <span class="swatch" style="background:#38bdf8"></span>
+            <span>3. ВѢЩАЯ</span>
+          </div>
+          <div class="seg-desc">Вещая — ведающая наперёд через «Ѣ» (укр. віща / англ. prophetic)</div>
+          <div class="seg-path">В → Ѣ → Щ → А → Ѧ</div>
+        </div>
+        
+        <div class="segment" style="border-left-color:#f97316" onclick="showSegment('kaurka')">
+          <div class="seg-header" style="color:#f97316">
+            <span class="swatch" style="background:#f97316"></span>
+            <span>4. КАУРКА</span>
+          </div>
+          <div class="seg-desc">Каурая — рыже-каштановая (укр. каура / англ. chestnut-dun)</div>
+          <div class="seg-path">К → А → Оу → Р → К → А</div>
+        </div>
+        
+        <div class="segment" style="border-left-color:#22c55e" onclick="showSegment('vstan')">
+          <div class="seg-header" style="color:#22c55e">
+            <span class="swatch" style="background:#22c55e"></span>
+            <span>5. ВСТАНЬ ПЕРЕДО МНОЙ</span>
+          </div>
+          <div class="seg-desc">Явление силы и равновесия (укр. стань переді мною / англ. stand before me)</div>
+          <div class="seg-path">В → С → Т → А → Н → Ь → П → Є → Р → Є → Д → О → М → Н → О → И</div>
+        </div>
+        
+        <div class="segment" style="border-left-color:#f43f5e" onclick="showSegment('kaklist')">
+          <div class="seg-header" style="color:#f43f5e">
+            <span class="swatch" style="background:#f43f5e"></span>
+            <span>6. КАКЪ ЛИСТЪ ПЕРЕДЪ ТРАВОЙ!</span>
+          </div>
+          <div class="seg-desc">Лёгкость и природная гармония (укр. як лист перед травою / англ. like a leaf before the grass)</div>
+          <div class="seg-path">К → А → К → Ъ → Л → И → С → Т → Ъ → П → Є → Р → Є → Д → Ъ → Т → Р → А → В → О → И</div>
+        </div>
+        </div>
+  </div>
+</div>
+
+
+
+<script>
+
+(function() {
+  const SEGMENTS = [
+    { key: "sivka", title: "1. СИВКА", color: "#9ca3af", letters: ["С","И","В","К","А"] },
+    { key: "burka", title: "2. БУРКА", color: "#78350f", letters: ["Б","Оу","Р","К","А"] },
+    { key: "veshchaya", title: "3. ВѢЩАЯ", color: "#38bdf8", letters: ["В","Ѣ","Щ","А","Ѧ"] },
+    { key: "kaurka", title: "4. КАУРКА", color: "#d97706", letters: ["К","А","Оу","Р","К","А"] },
+    { key: "vstan", title: "5. ВСТАНЬ ПЕРЕДО МНОЙ", color: "#22c55e", letters: ["В","С","Т","А","Н","Ь","П","Є","Р","Є","Д","О","М","Н","О","И"] },
+    { key: "kaklist", title: "6. КАКЪ ЛИСТЪ ПЕРЕДЪ ТРАВОЙ!", color: "#f43f5e", letters: ["К","А","К","Ъ","Л","И","С","Т","Ъ","П","Є","Р","Є","Д","Ъ","Т","Р","А","В","О","И"] }
+  ];
+
+  const ROW_BASE = {1:864, 2:648, 3:576, 4:540, 5:486, 6:432, 7:324, 8:288, 9:216};
+  const COL_RATIOS = [1, 9/8, 5/4, 3/2, 5/3, 2, 9/4, 5/2, 3];
+
+  const PIANO_NOTES = [
+    { id: "A3", label: "Ля (A3)", freq: 216, black: false },
+    { id: "D4", label: "Ре (D4)", freq: 288, black: false },
+    { id: "E4", label: "Ми (E4)", freq: 324, black: false },
+    { id: "Fs4", label: "Фа♯", freq: 360, black: true },
+    { id: "A4", label: "Ля 432", freq: 432, black: false },
+    { id: "B4", label: "Си (B4)", freq: 486, black: false },
+    { id: "Cs5", label: "До♯", freq: 540, black: true },
+    { id: "D5", label: "Ре (D5)", freq: 576, black: false },
+    { id: "E5", label: "Ми (E5)", freq: 648, black: false },
+    { id: "Fs5", label: "Фа♯", freq: 720, black: true },
+    { id: "A5", label: "Ля (A5)", freq: 864, black: false },
+    { id: "B5", label: "Си (B5)", freq: 972, black: false },
+    { id: "Cs6", label: "До♯", freq: 1080, black: true },
+    { id: "E6", label: "Ми (E6)", freq: 1296, black: false }
+  ];
+
+  const TIMBRES = [
+    { id: "bell", label: "Тембр: Колокол" },
+    { id: "chant", label: "Тембр: Знаменный распев" },
+    { id: "string", label: "Тембр: Струна / Фортепиано" }
+  ];
+
+  const TEXTS = {
+    ru: {
+      h1: "«Сивка-Бурка, вѣщая каурка, встань передо мной, какъ листъ передъ травой!»",
+      descs: [
+        "Сивый — серо-дымчатый конь (масть воздуха и тумана)",
+        "Бурый — тёмно-коричневый конь (сила земли)",
+        "Вещая — ведающая наперёд через родовую букву «Ѣ»",
+        "Каурая — рыжевато-русый конь (огонь и солнце)",
+        "Призыв к равновесию, собранности и ясному уму",
+        "Лёгкость движения и единство с живой природой"
+      ]
+    },
+    uk: {
+      h1: "«Сивка-Бурка, вѣщая каурка, встань передо мной, какъ листъ передъ травой!»",
+      descs: [
+        "Сивий — сіро-димчастий кінь (масть повітря й туману)",
+        "Бурий — темно-коричневий кінь (сила землі)",
+        "Віща — та, що відає наперед через родову літеру «Ѣ»",
+        "Каура — рудувато-русявий кінь (вогонь і сонце)",
+        "Заклик до рівноваги, зібраності та ясного розуму",
+        "Легкість руху та єдність із живою природою"
+      ]
+    },
+    en: {
+      h1: "“Sivka-Burka, Veshchaya Kaurka, stand before me like a leaf before the grass!”",
+      descs: [
+        "Dapple-grey — silver-mist coat (clarity and sky)",
+        "Dark brown — deep earth coat (strength and grounding)",
+        "Prophetic — all-knowing foresight rooted in the letter «Ѣ» (Yat)",
+        "Chestnut-dun — reddish-fair coat (sunlight and fire)",
+        "Call to balance, poise, and clear thinking",
+        "Effortless grace and harmony with living nature"
+      ]
+    }
+  };
+
+  let currentLang = "ru";
+  let currentKey = "all";
+  let soundOn = true;
+  let timbreIdx = 0;
+  window.v15Tempo = 1.0;
+  let lastChantFreq = null;
+  let ctx = null;
+  let questOn = false;
+  let questIdx = 0;
+  let questStep = 0;
+  let timer = null;
+
+  function ensureAudio() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+  }
+
+  function lightPianoKey(freq) {
+    const sorted = PIANO_NOTES.slice().sort(function(a, b) {
+      return Math.abs(freq - a.freq) - Math.abs(freq - b.freq);
+    });
+    const best = sorted.at(0);
+    if (!best) return;
+    const keyEl = document.getElementById("pkey-" + best.id);
+    if (!keyEl) return;
+
+    keyEl.style.backgroundColor = best.black ? "#f59e0b" : "#facc15";
+    keyEl.style.color = "#1c1008";
+    keyEl.style.boxShadow = "0 0 20px #fde047, inset 0 0 8px #fff";
+    keyEl.style.transform = "translateY(3px) scale(1.05)";
+
+    clearTimeout(keyEl._offTimer);
+    keyEl._offTimer = setTimeout(function() {
+      keyEl.style.backgroundColor = best.black ? "#1c1008" : "#fffbeb";
+      keyEl.style.color = best.black ? "#fcd34d" : "#451a03";
+      keyEl.style.boxShadow = "none";
+      keyEl.style.transform = "none";
+    }, 1200);
+  }
+
+  function playNote(freq, isError, isBlagovest) {
+    if (!soundOn) return;
+    try {
+      ensureAudio();
+      const now = ctx.currentTime;
+
+      if (isError) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(162, now);
+        g.gain.setValueAtTime(0.12, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+        return;
+      }
+
+      lightPianoKey(freq);
+      const mode = TIMBRES[timbreIdx].id;
+
+      if (mode === "bell") {
+        const partials = isBlagovest
+          ? [ {r:0.5, a:0.28, d:2.0}, {r:1.0, a:0.24, d:1.7}, {r:1.2, a:0.12, d:1.2}, {r:1.5, a:0.14, d:1.3}, {r:2.0, a:0.09, d:1.0} ]
+          : [ {r:0.5, a:0.14, d:1.4}, {r:1.0, a:0.22, d:1.3}, {r:1.2, a:0.10, d:0.9}, {r:1.5, a:0.12, d:1.0}, {r:2.0, a:0.08, d:0.8} ];
+
+        partials.forEach(function(p) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq * p.r, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(p.a, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0005, now + p.d);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + p.d + 0.05);
+        });
+      } else if (mode === "chant") {
+        const osc = ctx.createOscillator();
+        const harm = ctx.createOscillator();
+        const g = ctx.createGain();
+        const hg = ctx.createGain();
+
+        osc.type = "triangle";
+        harm.type = "sine";
+
+        const startF = lastChantFreq || freq;
+        osc.frequency.setValueAtTime(startF, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.14);
+
+        harm.frequency.setValueAtTime(startF * 2, now);
+        harm.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.14);
+        hg.gain.setValueAtTime(0.11, now);
+
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.24, now + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.68);
+
+        osc.connect(g);
+        harm.connect(hg);
+        hg.connect(g);
+        g.connect(ctx.destination);
+
+        osc.start(now);
+        harm.start(now);
+        osc.stop(now + 0.72);
+        harm.stop(now + 0.72);
+        lastChantFreq = freq;
+      } else {
+        const osc = ctx.createOscillator();
+        const sub = ctx.createOscillator();
+        const g = ctx.createGain();
+        const sg = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        sub.type = "triangle";
+        sub.frequency.setValueAtTime(freq / 2, now);
+        sg.gain.setValueAtTime(0.16, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.5);
+        osc.connect(g);
+        sub.connect(sg);
+        sg.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + 0.54);
+        sub.stop(now + 0.54);
+      }
+    } catch (e) {}
+  }
+
+  function getTileInfo(tileId) {
+    const tile = document.getElementById("tile-" + tileId);
+    if (!tile || !tile.parentElement) return { freq: 432, row: 6, col: 1, name: tileId };
+    const rnEl = tile.parentElement.querySelector(".row-num");
+    const row = rnEl ? (parseInt(rnEl.textContent, 10) || 6) : 6;
+    const siblings = Array.from(tile.parentElement.querySelectorAll(".tile"));
+    const colIdx = Math.max(0, siblings.indexOf(tile));
+    const base = ROW_BASE[row] || 432;
+    const ratio = COL_RATIOS[colIdx] || 1;
+    const nameEl = tile.querySelector(".name");
+    return {
+      freq: Math.round(base * ratio),
+      row: row,
+      col: colIdx + 1,
+      name: nameEl ? nameEl.textContent : tileId
+    };
+  }
+
+  function playTile(tileId, isError, isBlagovest) {
+    const info = getTileInfo(tileId);
+    playNote(info.freq, isError, isBlagovest);
+    const st = document.getElementById("v5-status");
+    if (st && !isError) {
+      st.textContent = TIMBRES[timbreIdx].label + " • Ярус " + info.row + " • " + info.freq + " Гц [" + info.name + "]";
+    }
+  }
+
+  function buildPiano() {
+    const wrap = document.getElementById("piano-keys");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    PIANO_NOTES.forEach(function(n) {
+      const k = document.createElement("div");
+      k.id = "pkey-" + n.id;
+      k.textContent = n.label;
+      k.style.cursor = "pointer";
+      k.style.userSelect = "none";
+      k.style.borderRadius = "0 0 6px 6px";
+      k.style.display = "flex";
+      k.style.alignItems = "flex-end";
+k.style.justifyContent = "center";
+k.style.paddingBottom = "4px";
+k.style.fontSize = "9px";
+k.style.fontWeight = "bold";
+k.style.transition = "all 0.12s";
+if (n.black) {
+k.style.width = "34px";
+k.style.height = "46px";
+k.style.backgroundColor = "#1c1008";
+k.style.color = "#fcd34d";
+k.style.border = "1px solid #b45309";
+} else {
+k.style.width = "42px";
+k.style.height = "58px";
+k.style.backgroundColor = "#fffbeb";
+k.style.color = "#451a03";
+k.style.border = "1px solid #92400e";
+}
+k.onclick = function() {
+playNote(n.freq, false, false);
+const st = document.getElementById("v5-status");
+if (st) st.textContent = TIMBRES[timbreIdx].label + " • Клавиша " + n.label + " (" + n.freq + " Гц)";
+};
+wrap.appendChild(k);
+});
+}
+function getCenter(id) {
+const box = document.getElementById("pyramid-box").getBoundingClientRect();
+const tile = document.getElementById("tile-" + id);
+if (!tile) return null;
+const el = tile.getBoundingClientRect();
+return { x: el.left - box.left + el.width / 2, y: el.top - box.top + el.height / 2 };
+}
+function renderLines(filterKey, limitSteps) {
+const svg = document.getElementById("lines-svg");
+if (!svg) return;
+svg.innerHTML = "";
+document.querySelectorAll(".tile").forEach(function(t) { t.classList.remove("active"); });
+const list = filterKey === "all" ? SEGMENTS : SEGMENTS.filter(function(s) { return s.key === filterKey; });
+let count = 0;
+let lastPt = null;
+let lastCol = "#ffd97d";
+list.forEach(function(seg, sIdx) {
+const pts = [];
+const off = (sIdx - 2.5) * 2.4;
+seg.letters.forEach(function(id) {
+if (limitSteps !== null && limitSteps !== undefined && count == limitSteps) return;
+if (limitSteps !== null && limitSteps !== undefined && Math.max(0, count - limitSteps) != 0) return;
+const c = getCenter(id);
+if (c) {
+const px = c.x + off;
+const py = c.y + off;
+pts.push(px + "," + py);
+lastPt = { x: px, y: py };
+lastCol = seg.color;
+const tile = document.getElementById("tile-" + id);
+if (tile) tile.classList.add("active");
+}
+count++;
+});
+if (pts.at(1)) {
+const poly = document.createElementNS("w3.org", "polyline");
+poly.setAttribute("points", pts.join(" "));
+poly.setAttribute("fill", "none");
+poly.setAttribute("stroke", seg.color);
+poly.setAttribute("stroke-width", filterKey === "all" ? "3.2" : "4.8");
+poly.setAttribute("stroke-linecap", "round");
+poly.setAttribute("stroke-linejoin", "round");
+poly.setAttribute("opacity", "0.95");
+svg.appendChild(poly);
+}
+});
+if (lastPt && limitSteps !== null && limitSteps !== undefined && !questOn) {
+const dot = document.createElementNS("w3.org", "circle");
+dot.setAttribute("cx", lastPt.x);
+dot.setAttribute("cy", lastPt.y);
+dot.setAttribute("r", "7");
+dot.setAttribute("fill", "#fffbe6");
+dot.setAttribute("stroke", lastCol);
+dot.setAttribute("stroke-width", "3");
+svg.appendChild(dot);
+}
+}
+window.v8CycleTimbre = function() {
+timbreIdx = (timbreIdx + 1) % TIMBRES.length;
+lastChantFreq = null;
+const btn = document.getElementById("v8-timbre-btn");
+if (btn) btn.textContent = TIMBRES[timbreIdx].label;
+const st = document.getElementById("v5-status");
+if (st) st.textContent = "Активен: " + TIMBRES[timbreIdx].label + " (432 Гц строй)";
+};
+window.v8ToggleInfo = function() {
+const box = document.getElementById("v8-info-box");
+const btn = document.getElementById("v8-info-btn");
+if (!box) return;
+const show = box.style.display === "none";
+box.style.display = show ? "block" : "none";
+box.textContent =
+"Связь 9 ярусов, клавиатуры и 3 тембров (432 Гц строй): " +
+"Клавиатура внизу подсвечивает клавиши, звучащие на ярусах Пирамиды (от 216 Гц на 9-м ярусе до 864 Гц на вершине «Азъ»). " +
+"Нажмите на цифру яруса (1–9) слева — услышите аккорд всей строки. " +
+"Кнопка «Тембр» переключает Колокол, Знаменный распев и Струну.";
+if (btn) btn.classList.toggle("selected", show);
+};
+window.v5ToggleSound = function() {
+soundOn = !soundOn;
+const b = document.getElementById("v5-sound-btn");
+if (b) {
+b.textContent = soundOn ? "Звук 432 Гц: ВКЛ" : "Звук 432 Гц: ВЫКЛ";
+b.classList.toggle("selected", soundOn);
+}
+};
+window.v5Lang = function(lang) {
+currentLang = lang;
+["ru", "uk", "en"].forEach(function(l) {
+const b = document.getElementById("v5-" + l);
+if (b) b.classList.toggle("selected", l === lang);
+});
+const d = TEXTS[lang];
+const h1 = document.querySelector("h1");
+if (h1) h1.textContent = d.h1;
+document.querySelectorAll("#legend-list .segment").forEach(function(card, i) {
+const de = card.querySelector(".seg-desc");
+if (de && d.descs[i]) de.textContent = d.descs[i];
+});
+};
+function updateQuestBox() {
+const seg = SEGMENTS[questIdx];
+const box = document.getElementById("v5-quest-box");
+if (!seg || !box) return;
+if (questStep == seg.letters.length) {
+box.textContent = "★ Браво! Фраза пройдена чисто: " + seg.title;
+box.style.color = "#86efac";
+return;
+}
+box.style.color = "#e0f2fe";
+box.textContent = seg.title + " [" + (questStep + 1) + "/" + seg.letters.length + "] — нажми букву: " + seg.letters[questStep];
+}
+window.v5ToggleQuest = function() {
+if (timer) clearInterval(timer);
+questOn = !questOn;
+const btn = document.getElementById("v5-quest-btn");
+const box = document.getElementById("v5-quest-box");
+if (!questOn) {
+if (btn) btn.classList.remove("selected");
+if (box) box.style.display = "none";
+renderLines("all", null);
+return;
+}
+if (btn) btn.classList.add("selected");
+questStep = 0;
+if (box) box.style.display = "block";
+renderLines(SEGMENTS[questIdx].key, 0);
+updateQuestBox();
+};
+window.showSegment = function(key, btn) {
+if (timer) clearInterval(timer);
+currentKey = key;
+lastChantFreq = null;
+if (questOn) {
+questOn = false;
+const qb = document.getElementById("v5-quest-btn");
+const box = document.getElementById("v5-quest-box");
+if (qb) qb.classList.remove("selected");
+if (box) box.style.display = "none";
+}
+document.querySelectorAll(".controls button").forEach(function(b) { b.classList.remove("selected"); });
+if (btn) btn.classList.add("selected");
+renderLines(key, null);
+};
+window.animateFull = function(btn) {
+if (timer) clearInterval(timer);
+currentKey = "all";
+lastChantFreq = null;
+questOn = false;
+const qb = document.getElementById("v5-quest-btn");
+const box = document.getElementById("v5-quest-box");
+if (qb) qb.classList.remove("selected");
+if (box) box.style.display = "none";
+document.querySelectorAll(".controls button").forEach(function(b) { b.classList.remove("selected"); });
+if (btn) btn.classList.add("selected");
+const seq = [];
+SEGMENTS.forEach(function(s) {
+s.letters.forEach(function(l, idx) { seq.push({ id: l, first: idx === 0 }); });
+});
+let step = 1;
+renderLines("all", step);
+playTile(seq.at(0).id, false, true);
+timer = setInterval(function() {
+step++;
+renderLines("all", step);
+const item = seq.at(step - 1);
+if (item) playTile(item.id, false, item.first);
+if (step == seq.length) {
+clearInterval(timer);
+setTimeout(function() { renderLines("all", null); }, 450);
+}
+}, Math.round(280 / (window.v15Tempo || 1)));
+};
+function playLine(idx) {
+if (timer) clearInterval(timer);
+const seg = SEGMENTS[idx];
+if (!seg) return;
+currentKey = seg.key;
+lastChantFreq = null;
+if (questOn) {
+questIdx = idx;
+questStep = 0;
+renderLines(seg.key, 0);
+updateQuestBox();
+return;
+}
+let step = 1;
+renderLines(seg.key, step);
+playTile(seg.letters.at(0), false, true);
+timer = setInterval(function() {
+step++;
+renderLines(seg.key, step);
+const nextId = seg.letters.at(step - 1);
+if (nextId) playTile(nextId, false, false);
+if (step == seg.letters.length) {
+clearInterval(timer);
+setTimeout(function() {
+renderLines(seg.key, null);
+if (TIMBRES[timbreIdx].id === "bell" && seg.letters.at(1)) {
+playTile(seg.letters.at(-1), false, true);
+}
+}, 1200);
+}
+}, Math.round(280 / (window.v15Tempo || 1)));
+}
+function initAll() {
+buildPiano();
+const cards = document.querySelectorAll("#legend-list .segment");
+SEGMENTS.forEach(function(seg, idx) {
+if (cards[idx]) {
+cards[idx].style.borderLeftColor = seg.color;
+const head = cards[idx].querySelector(".seg-header");
+if (head) head.style.color = seg.color;
+const sw = cards[idx].querySelector(".swatch");
+if (sw) sw.style.background = seg.color;
+cards[idx].onclick = function(e) {
+e.stopPropagation();
+playLine(idx);
+};
+}
+});
+document.querySelectorAll(".row-num").forEach(function(rn) {
+rn.style.cursor = "pointer";
+rn.title = "Нажмите, чтобы услышать аккорд всего яруса";
+rn.onclick = function(e) {
+e.stopPropagation();
+lastChantFreq = null;
+const tiles = Array.from(rn.parentElement.querySelectorAll(".tile"));
+tiles.forEach(function(t, i) {
+const cid = t.id.replace("tile-", "");
+setTimeout(function() {
+playTile(cid, false, i === 0);
+t.classList.add("active");
+setTimeout(function() { t.classList.remove("active"); }, 450);
+}, i * 65);
+});
+};
+});
+document.querySelectorAll(".tile").forEach(function(tile) {
+tile.style.cursor = "pointer";
+const cid = tile.id.replace("tile-", "");
+tile.onclick = function(e) {
+e.stopPropagation();
+if (!questOn) {
+playTile(cid, false, false);
+tile.classList.add("active");
+setTimeout(function() { renderLines(currentKey, null); }, 400);
+return;
+}
+const seg = SEGMENTS[questIdx];
+if (!seg || questStep == seg.letters.length) return;
+if (cid === seg.letters[questStep]) {
+playTile(cid, false, questStep === 0);
+questStep++;
+renderLines(seg.key, questStep);
+updateQuestBox();
+} else {
+playTile(cid, true, false);
+}
+};
+});
+setTimeout(function() { renderLines("all", null); }, 90);
+}
+window.addEventListener("resize", function() {
+if (questOn) renderLines(SEGMENTS[questIdx].key, questStep);
+else renderLines(currentKey, null);
+});
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", initAll);
+} else {
+initAll();
+}
+})();
+
+</script>
+
+<script>
+
+(function() {
+  window.addEventListener("load", function() {
+    const infoBtn = document.getElementById("v8-info-btn");
+    if (infoBtn && infoBtn.parentElement) {
+      const pedBtn = document.createElement("button");
+      pedBtn.type = "button";
+      pedBtn.id = "v17-ped-btn";
+      pedBtn.textContent = "Для родителей и педагогов";
+      pedBtn.onclick = function() {
+        const box = document.getElementById("v17-ped-box");
+        if (!box) return;
+        const show = box.style.display === "none";
+        box.style.display = show ? "block" : "none";
+        pedBtn.classList.toggle("selected", show);
+      };
+      infoBtn.parentElement.appendChild(pedBtn);
+    }
+
+    const infoBox = document.getElementById("v8-info-box");
+    if (infoBox && infoBox.parentElement) {
+      const pedBox = document.createElement("div");
+      pedBox.id = "v17-ped-box";
+      pedBox.style.display = "none";
+      pedBox.style.padding = "10px 12px";
+      pedBox.style.marginBottom = "8px";
+      pedBox.style.background = "rgba(22, 36, 48, 0.96)";
+      pedBox.style.border = "1px solid #38bdf8";
+      pedBox.style.borderRadius = "8px";
+      pedBox.style.color = "#e0f2fe";
+      pedBox.style.fontSize = "12px";
+      pedBox.style.lineHeight = "1.45";
+
+      const p1 = document.createElement("div");
+      p1.style.fontWeight = "bold";
+      p1.style.color = "#7dd3fc";
+      p1.style.marginBottom = "4px";
+      p1.textContent = "Для родителей и педагогов (когнитивная основа тренажёра):";
+
+      const p2 = document.createElement("div");
+      p2.style.marginBottom = "4px";
+      p2.textContent = "1. Культурная матрица и нейропластичность: мозг ребёнка формируется той знаковой средой, в которой он растёт. Пирамида Азбуки задаёт стройную иерархию смыслов вместо хаотичного потока клипов.";
+
+      const p3 = document.createElement("div");
+      p3.style.marginBottom = "4px";
+      p3.textContent = "2. Полимодальная интеграция (глаз + ухо + движение): когда световой луч, пифагорейские интервалы 432 Гц (колокольный звон и знаменный распев) и действие руки работают одновременно, формируются прочные нейронные связи и развивается музыкально-речевой слух.";
+
+      const p4 = document.createElement("div");
+      p4.textContent = "3. Общее смысловое пространство и целостное чтение: ребёнок учится схватывать слово и фразу целиком как единый образ (гештальт), а не застревать на механическом чтении по складам.";
+
+      pedBox.appendChild(p1);
+      pedBox.appendChild(p2);
+      pedBox.appendChild(p3);
+      pedBox.appendChild(p4);
+      infoBox.parentElement.insertBefore(pedBox, infoBox.nextSibling);
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
+
+<script>
+
+(function() {
+  const ROW_BASE_13 = {1:864, 2:648, 3:576, 4:540, 5:486, 6:432, 7:324, 8:288, 9:216};
+  const COL_RATIOS_13 = [1, 9/8, 5/4, 3/2, 5/3, 2, 9/4, 5/2, 3];
+  const PIANO_13 = [
+    {id:"A3",freq:216,black:false},{id:"D4",freq:288,black:false},{id:"E4",freq:324,black:false},
+    {id:"Fs4",freq:360,black:true},{id:"A4",freq:432,black:false},{id:"B4",freq:486,black:false},
+    {id:"Cs5",freq:540,black:true},{id:"D5",freq:576,black:false},{id:"E5",freq:648,black:false},
+    {id:"Fs5",freq:720,black:true},{id:"A5",freq:864,black:false},{id:"B5",freq:972,black:false},
+    {id:"Cs6",freq:1080,black:true},{id:"E6",freq:1296,black:false}
+  ];
+  let ctx13 = null;
+
+  function ringBellChordNote(freq, isFirst) {
+    try {
+      if (!ctx13) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx13 = new AC();
+      }
+      if (ctx13.state === "suspended") ctx13.resume();
+      const now = ctx13.currentTime;
+      const parts = isFirst
+        ? [{r:0.5,a:0.24,d:2.4},{r:1.0,a:0.22,d:2.1},{r:1.2,a:0.10,d:1.5},{r:1.5,a:0.12,d:1.6},{r:2.0,a:0.08,d:1.2}]
+        : [{r:1.0,a:0.20,d:1.9},{r:1.2,a:0.09,d:1.3},{r:1.5,a:0.11,d:1.4},{r:2.0,a:0.07,d:1.0}];
+      parts.forEach(function(p) {
+        const osc = ctx13.createOscillator();
+        const g = ctx13.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq * p.r, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(p.a, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + p.d);
+        osc.connect(g);
+        g.connect(ctx13.destination);
+        osc.start(now);
+        osc.stop(now + p.d + 0.05);
+      });
+    } catch (e) {}
+
+    const best = PIANO_13.slice().sort(function(a, b) {
+      return Math.abs(freq - a.freq) - Math.abs(freq - b.freq);
+    }).at(0);
+    if (best) {
+      const k = document.getElementById("pkey-" + best.id);
+      if (k) {
+        k.style.backgroundColor = best.black ? "#f59e0b" : "#facc15";
+        k.style.color = "#1c1008";
+        k.style.boxShadow = "0 0 20px #fde047";
+        setTimeout(function() {
+          k.style.backgroundColor = best.black ? "#1c1008" : "#fffbeb";
+          k.style.color = best.black ? "#fcd34d" : "#451a03";
+          k.style.boxShadow = "none";
+        }, 1400);
+      }
+    }
+  }
+
+  window.addEventListener("load", function() {
+    document.querySelectorAll(".row-num").forEach(function(rn) {
+      rn.addEventListener("click", function(e) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const rowNum = parseInt(rn.textContent, 10) || 6;
+        const base = ROW_BASE_13[rowNum] || 432;
+        const tiles = Array.from(rn.parentElement.querySelectorAll(".tile"));
+        const freqs = [];
+
+        tiles.forEach(function(tile, idx) {
+          const f = Math.round(base * (COL_RATIOS_13[idx] || 1));
+          freqs.push(f + " Гц");
+          setTimeout(function() {
+            ringBellChordNote(f, idx === 0);
+            tile.classList.add("active");
+            setTimeout(function() { tile.classList.remove("active"); }, 1300);
+          }, Math.round(idx * 85 / (window.v15Tempo || 1)));
+        });
+
+        const st = document.getElementById("v5-status");
+        if (st) {
+          st.textContent = "АККОРД " + rowNum + "-го яруса слева направо ► (" + tiles.length + " колоколов): " + freqs.join(" + ");
+        }
+      }, true);
+    });
+  });
+})();
+
+</script>
+
+<script>
+
+(function() {
+  const ROW_BASE_14 = {1:864, 2:648, 3:576, 4:540, 5:486, 6:432, 7:324, 8:288, 9:216};
+  const COL_RATIOS_14 = [1, 9/8, 5/4, 3/2, 5/3, 2, 9/4, 5/2, 3];
+  const PIANO_14 = [
+    {id:"A3",freq:216,black:false},{id:"D4",freq:288,black:false},{id:"E4",freq:324,black:false},
+    {id:"Fs4",freq:360,black:true},{id:"A4",freq:432,black:false},{id:"B4",freq:486,black:false},
+    {id:"Cs5",freq:540,black:true},{id:"D5",freq:576,black:false},{id:"E5",freq:648,black:false},
+    {id:"Fs5",freq:720,black:true},{id:"A5",freq:864,black:false},{id:"B5",freq:972,black:false},
+    {id:"Cs6",freq:1080,black:true},{id:"E6",freq:1296,black:false}
+  ];
+  let ctx14 = null;
+
+  function ringBellDesc(freq, isLastBass) {
+    try {
+      if (!ctx14) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx14 = new AC();
+      }
+      if (ctx14.state === "suspended") ctx14.resume();
+      const now = ctx14.currentTime;
+      const parts = isLastBass
+        ? [{r:0.5,a:0.26,d:2.4},{r:1.0,a:0.22,d:2.1},{r:1.2,a:0.10,d:1.5},{r:1.5,a:0.12,d:1.6},{r:2.0,a:0.08,d:1.2}]
+        : [{r:1.0,a:0.20,d:1.9},{r:1.2,a:0.09,d:1.3},{r:1.5,a:0.11,d:1.4},{r:2.0,a:0.07,d:1.0}];
+      parts.forEach(function(p) {
+        const osc = ctx14.createOscillator();
+        const g = ctx14.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq * p.r, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(p.a, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + p.d);
+        osc.connect(g);
+        g.connect(ctx14.destination);
+        osc.start(now);
+        osc.stop(now + p.d + 0.05);
+      });
+    } catch (e) {}
+
+    const best = PIANO_14.slice().sort(function(a, b) {
+      return Math.abs(freq - a.freq) - Math.abs(freq - b.freq);
+    }).at(0);
+    if (best) {
+      const k = document.getElementById("pkey-" + best.id);
+      if (k) {
+        k.style.backgroundColor = best.black ? "#f59e0b" : "#facc15";
+        k.style.color = "#1c1008";
+        k.style.boxShadow = "0 0 20px #fde047";
+        setTimeout(function() {
+          k.style.backgroundColor = best.black ? "#1c1008" : "#fffbeb";
+          k.style.color = best.black ? "#fcd34d" : "#451a03";
+          k.style.boxShadow = "none";
+        }, 1400);
+      }
+    }
+  }
+
+  window.addEventListener("load", function() {
+    document.querySelectorAll(".row").forEach(function(row) {
+      const rnLeft = row.querySelector(".row-num");
+      if (!rnLeft) return;
+      const rowNum = parseInt(rnLeft.textContent, 10) || 6;
+      rnLeft.title = "Восходящий колокольный аккорд яруса (слева направо ►)";
+
+      const rnRight = document.createElement("div");
+      rnRight.className = "row-num row-num-right";
+      rnRight.textContent = rowNum;
+      rnRight.style.textAlign = "left";
+      rnRight.style.marginLeft = "6px";
+      rnRight.style.marginRight = "0";
+      rnRight.style.cursor = "pointer";
+      rnRight.title = "Нисходящий колокольный аккорд яруса (справа налево ◄)";
+
+      rnRight.addEventListener("click", function(e) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const base = ROW_BASE_14[rowNum] || 432;
+        const tiles = Array.from(row.querySelectorAll(".tile"));
+        const items = tiles.map(function(tile, idx) {
+          return {
+            tile: tile,
+            freq: Math.round(base * (COL_RATIOS_14[idx] || 1))
+          };
+        });
+        const rev = items.slice().reverse();
+        const freqs = [];
+
+        rev.forEach(function(item, idx) {
+          freqs.push(item.freq + " Гц");
+          const isLast = (idx === rev.length - 1);
+          setTimeout(function() {
+            ringBellDesc(item.freq, isLast);
+            item.tile.classList.add("active");
+            setTimeout(function() { item.tile.classList.remove("active"); }, 1300);
+          }, Math.round(idx * 85 / (window.v15Tempo || 1)));
+        });
+
+        const st = document.getElementById("v5-status");
+        if (st) {
+          st.textContent = "АККОРД " + rowNum + "-го яруса справа налево ◄ (" + rev.length + " колоколов): " + freqs.join(" + ");
+        }
+      }, true);
+
+      row.appendChild(rnRight);
+    });
+  });
+})();
+
+</script>
+
+<script>
+
+window.v15SetTempo = function(val) {
+  const t = parseFloat(val) || 1.0;
+  window.v15Tempo = t;
+  const lbl = document.getElementById("v15-tempo-val");
+  if (lbl) {
+    let hint = "Средний";
+    if (t == 0.4 || t == 0.5 || t == 0.6 || t == 0.7) hint = "Медленно";
+    if (t == 1.4 || t == 1.5 || t == 1.6 || t == 1.7 || t == 1.8 || t == 1.9 || t == 2.0 || t == 2.1 || t == 2.2) hint = "Быстро";
+    lbl.textContent = t.toFixed(1) + "x (" + hint + ")";
+  }
+};
+
+</script>

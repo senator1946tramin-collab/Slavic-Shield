@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The English Pyramid of Wisdom (v2) (7 Tiers — 28 Perfect Symbols)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: radial-gradient(circle at top, #1e293b, #090d16); color: #f8fafc; padding: 12px; text-align: center; }
+  h1 { color: #fbbf24; font-size: 20px; margin-bottom: 6px; letter-spacing: 0.7px; }
+  .ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-bottom: 10px; }
+  .btn { background: #1e3a8a; color: #f8fafc; border: 1.5px solid #fbbf24; border-radius: 14px; padding: 6px 13px; font-family: inherit; font-weight: bold; font-size: 12px; cursor: pointer; }
+  .btn.act { background: #fbbf24; color: #0f172a; border-color: #fff; }
+  .btn.stop { background: #991b1b; border-color: #fca5a5; }
+  .banner { max-width: 820px; margin: 0 auto 12px auto; background: linear-gradient(180deg, #fefce8, #fef08a); color: #1e293b; border: 3px solid #d97706; border-radius: 14px; padding: 10px 14px; font-size: 14px; font-weight: bold; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+  .pyr { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 880px; margin: 0 auto; }
+  .prow { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 12px; cursor: pointer; transition: 0.16s; border: 1.5px solid transparent; }
+  .prow:hover { background: rgba(251,191,36,0.16); border-color: #fbbf24; }
+  .prow.on { background: rgba(251,191,36,0.32); border-color: #fde047; transform: scale(1.03); }
+  .prow.ok { background: rgba(16,185,129,0.35); border-color: #34d399; }
+  .tnum { font-size: 12px; color: #fbbf24; font-weight: bold; width: 18px; }
+  .pcell { width: 68px; height: 56px; background: linear-gradient(160deg, #1e3a8a, #0f172a); border: 1.5px solid #d97706; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .pcell.hub { background: #991b1b; border-color: #fde047; }
+  .prow.on .pcell { background: #fde047; border-color: #fff; }
+  .prow.on .pcell b, .prow.on .pcell small { color: #0f172a; }
+  .pcell b { font-size: 20px; color: #fbbf24; line-height: 1.05; }
+  .pcell small { font-size: 7.2px; color: #e2e8f0; margin-top: 2px; text-transform: uppercase; }
+  .doc-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 9999; align-items: center; justify-content: center; padding: 14px; }
+  .doc-box { max-width: 800px; width: 100%; max-height: 86vh; overflow-y: auto; background: linear-gradient(180deg, #fefce8, #fef08a); color: #1e293b; border: 3px solid #fbbf24; border-radius: 16px; padding: 18px 20px; text-align: left; line-height: 1.5; }
+  .doc-box h2 { color: #1e3a8a; font-size: 17px; border-bottom: 2px solid #d97706; padding-bottom: 6px; margin-bottom: 10px; }
+  .doc-box p, .doc-box li { font-size: 13.8px; margin-bottom: 7px; }
+  .doc-box ul { padding-left: 20px; }
+
+  .pcell.cr { background: #fde047 !important; border: 2px solid #fff !important; transform: scale(1.07); }
+  .pcell.cr b, .pcell.cr small { color: #0f172a !important; }
+  .pcell.hub-lit { background: #ffffff !important; border: 3px solid #f59e0b !important; transform: scale(1.16); box-shadow: 0 0 18px #fde047; z-index: 2; }
+  .pcell.hub-lit b, .pcell.hub-lit small { color: #991b1b !important; font-weight: bold; }
+
+
+  .pcell.cr { background: #fde047 !important; border: 2px solid #fff !important; transform: scale(1.07); }
+  .pcell.cr b, .pcell.cr small { color: #0f172a !important; }
+  .pcell.hub-lit { background: #ffffff !important; border: 3px solid #f59e0b !important; transform: scale(1.16); box-shadow: 0 0 18px #fde047; z-index: 2; }
+  .pcell.hub-lit b, .pcell.hub-lit small { color: #991b1b !important; font-weight: bold; }
+
+</style>
+<style>
+#en-phrases-panel {
+  max-width: 1260px; margin: 8px auto 12px auto; padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.95); border: 1px solid #d97706; border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.65); font-family: Georgia, serif; color: #fde68a;
+}
+.en-ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.en-btn {
+  background: #1e293b; color: #fde68a; border: 1px solid #b45309; border-radius: 6px;
+  padding: 5px 11px; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.en-btn:hover, .en-btn.on { background: #92400e; border-color: #fef08a; color: #fff; }
+.en-cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.en-phrase-card {
+  border-left: 5px solid #fbbf24; background: rgba(30, 41, 59, 0.85);
+  border-radius: 0 8px 8px 0; padding: 8px 10px; cursor: pointer; transition: background 0.15s;
+}
+.en-phrase-card:hover { background: rgba(51, 65, 85, 0.98); }
+.en-tile-bright {
+  background: radial-gradient(circle, #fef08a 0%, #f59e0b 100%) !important;
+  color: #111827 !important; border-color: #ffffff !important;
+  box-shadow: 0 0 26px #fde047, 0 0 10px #ffffff !important; transform: scale(1.11) !important;
+  z-index: 25 !important;
+}
+.en-tile-bright * { color: #111827 !important; font-weight: bold !important; }
+.en-tier-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%; margin: 0 6px;
+  background: rgba(146, 64, 14, 0.55); border: 1px solid #f59e0b;
+  color: #fde68a; font-size: 11px; font-weight: bold; cursor: pointer; user-select: none;
+}
+.en-tier-btn:hover { background: #d97706; color: #111827; }
+#en-svg-overlay {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 40;
+}
+</style>
+</head>
+<body>
+  <h1>🔺 THE ENGLISH PYRAMID OF WISDOM (7 TIERS • 26 LETTERS + &amp; AND ★ = 28)</h1>
+  <div class="ctrl">
+    <button class="btn" onclick="playPyramid('down')">⬇️ Top to Base (Origin to World)</button>
+    <button class="btn" onclick="playPyramid('up')">⬆️ Base to Apex (Ascent)</button>
+    <button class="btn" onclick="showEnCross()">✝️ Cross of the Pyramid &amp; Pythagoras (3² + 4² = 5²)</button>
+    <button onclick="toggleLostStory()" style="background: linear-gradient(135deg, #b45309, #d97706); color: #fff; border: 1px solid #fbbf24; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(245,158,11,0.35);">📜 The Lost Alphabet Story</button>
+    <button class="btn act" onclick="startQuiz()">🎯 Game: Find the Tier by Meaning!</button>
+    <button class="btn" style="background:#5c0a0a;border-color:#fde047;color:#fde047;" onclick="document.getElementById('doc-m').style.display='flex'">🔬 Scientific Concept (26 + 2 = 28 &amp; Pythagoras)</button>
+    <button class="btn" style="background:#0f172a;border-color:#38bdf8;color:#38bdf8;" onclick="toggleSleepMode()" id="sleep-btn">🌙 Evening Loop (25m Sleep Timer)</button>
+    <button class="btn" style="background:#065f46;border-color:#34d399;color:#ecfdf5;" id="tr-btn" onclick="startStepTrainer()">🎓 Speech Trainer (Listen → Repeat → Grade)</button>
+    <button class="btn stop" onclick="stopAll()">⏹️ Stop</button>
+  </div>
+  <div class="banner" id="banner">Click any Tier of the English Pyramid or press "Game: Find the Tier by Meaning!"</div>
+  <canvas id="scope" width="520" height="54" style="display:none;margin:0 auto 10px auto;background:#090d16;border:2px solid #34d399;border-radius:12px;"></canvas>
+  <div class="pyr">
+<div class="prow" id="prow_0" onclick="tapTier(0)"><span class="tnum">1</span><div class="pcell" onclick="event.stopPropagation();sayOne('A — Aleph')"><b>A</b><small>Aleph</small></div></div>
+<div class="prow" id="prow_1" onclick="tapTier(1)"><span class="tnum">2</span><div class="pcell" onclick="event.stopPropagation();sayOne('B — Beth')"><b>B</b><small>Beth</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('C — Gimel')"><b>C</b><small>Gimel</small></div></div>
+<div class="prow" id="prow_2" onclick="tapTier(2)"><span class="tnum">3</span><div class="pcell" onclick="event.stopPropagation();sayOne('D — Daleth')"><b>D</b><small>Daleth</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('E — He')"><b>E</b><small>He</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('F — Waw')"><b>F</b><small>Waw</small></div></div>
+<div class="prow" id="prow_3" onclick="tapTier(3)"><span class="tnum">4</span><div class="pcell" onclick="event.stopPropagation();sayOne('G — Zayin')"><b>G</b><small>Zayin</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('H — Heth')"><b>H</b><small>Heth</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('I — Yodh')"><b>I</b><small>Yodh</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('J — Justice')"><b>J</b><small>Justice</small></div></div>
+<div class="prow" id="prow_4" onclick="tapTier(4)"><span class="tnum">5</span><div class="pcell" onclick="event.stopPropagation();sayOne('K — Kaph')"><b>K</b><small>Kaph</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('L — Lamedh')"><b>L</b><small>Lamedh</small></div><div class="pcell hub" onclick="event.stopPropagation();sayOne('M — Mem')"><b>M</b><small>Mem</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('N — Nun')"><b>N</b><small>Nun</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('O — Ayin')"><b>O</b><small>Ayin</small></div></div>
+<div class="prow" id="prow_5" onclick="tapTier(5)"><span class="tnum">6</span><div class="pcell" onclick="event.stopPropagation();sayOne('P — Pe')"><b>P</b><small>Pe</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('Q — Qoph')"><b>Q</b><small>Qoph</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('R — Resh')"><b>R</b><small>Resh</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('S — Shin')"><b>S</b><small>Shin</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('T — Taw')"><b>T</b><small>Taw</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('U — Unity')"><b>U</b><small>Unity</small></div></div>
+<div class="prow" id="prow_6" onclick="tapTier(6)"><span class="tnum">7</span><div class="pcell" onclick="event.stopPropagation();sayOne('V — Victory')"><b>V</b><small>Victory</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('W — Wisdom')"><b>W</b><small>Wisdom</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('X — Chi')"><b>X</b><small>Chi</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('Y — Ypsilon')"><b>Y</b><small>Ypsilon</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('Z — Zeta')"><b>Z</b><small>Zeta</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('& — Union')"><b>&</b><small>Union</small></div><div class="pcell" onclick="event.stopPropagation();sayOne('★ — Crown')"><b>★</b><small>Crown</small></div></div>
+  </div>
+
+  <div class="doc-modal" id="doc-m" onclick="if(event.target===this)this.style.display='none'">
+    <div class="doc-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <b style="color:#1e3a8a;font-size:13px;">PYTHAGOREAN GEOMETRY OF THE ENGLISH ALPHABET</b>
+        <button class="btn stop" onclick="document.getElementById('doc-m').style.display='none'">✖️ Close</button>
+      </div>
+      <h2>Structural &amp; Pythagorean Architecture of the English Pyramid of Wisdom (7 Tiers, N = 28)</h2>
+      <p><b>1. Historical &amp; Semiotic Hypothesis:</b> Like the Slavic Glagolitic and Cyrillic alphabets, the Latin/English alphabet descends from the ancient Phoenician–Greek acrophonic tradition, where every letter originally denoted a concrete archetype of human experience (<i>Aleph</i> — Origin/Force, <i>Beth</i> — House, <i>Gimel</i> — Path, <i>Daleth</i> — Door, <i>Mem</i> — Living Water/Mind). Arranged in a 7-tier equilateral triangle, the alphabet functions as a <b>cognitive-mnemonic matrix</b> linking ethics, language, and Pythagorean geometry.</p>
+      <p><b>2. Why 26 Letters Require Exactly 2 Keystones (&amp; and ★) to Reach 28:</b></p>
+      <ul>
+        <li><b>The 7th Triangular Number (T₇ = 28):</b> 1 + 2 + 3 + 4 + 5 + 6 + 7 = <b>28 cells</b>. Standard modern English contains 26 letters (A–Z), leaving exactly <b>2 structural keystones</b> needed to complete the 7th base tier.</li>
+        <li><b>Keystone I — &amp; (Ampersand / Union):</b> Historically recited as the 27th letter of the English alphabet well into the 19th century, symbolizing synthesis, partnership, and social cohesion.</li>
+        <li><b>Keystone II — ★ (Crown / Harmony):</b> Completes the 28th cell, representing moral equilibrium and the culmination of learning.</li>
+        <li><b>Pythagorean Perfection &amp; Squares:</b> 28 is the second mathematical <b>Perfect Number</b> (1 + 2 + 4 + 7 + 14 = 28). Furthermore, summing adjacent tiers produces exact squares: T₃ + T₄ = 6 + 10 = <b>16 (4²)</b>; T₄ + T₅ = 10 + 15 = <b>25 (5²)</b> (mirroring the 3² + 4² = 5² theorem); and T₆ + T₇ = 21 + 28 = <b>49 (7²)</b>.</li>
+      </ul>
+      <p><b>3. Cross of the Pyramid &amp; Cognitive Training:</b> Along the central vertical axis (<i>A — E — M — Y</i>) and the 5th Heart Tier (<i>K — L — M — N — O</i>), intersecting in the hub <b>M (Mem — Life &amp; Mind)</b>, learners train non-linear attention, bilingual etymological memory, and structured logical reasoning.</p>
+    </div>
+  </div>
+
+<script>
+var DESCS = new Array(
+  'Tier 1 (Apex): A (Aleph) — Awake to your true origin and inner strength.',
+  'Tier 2: B — C (Beth, Gimel) — Build a strong house and walk a clear path.',
+  'Tier 3: D — E — F (Daleth, He, Waw) — Open the door to enlightenment, faith and support.',
+  'Tier 4 (Tetractys): G — H — I — J — Guard goodness with integrity, skilled hands and justice.',
+  'Tier 5 (Heart): K — L — M — N — O — Keep learning with mind, nature, living seed and vision.',
+  'Tier 6: P — Q — R — S — T — U — Pursue a pure quest for reason, speaking truth in unity.',
+  'Tier 7 (Base of 28): V — W — X — Y — Z — & — ★ — Value wisdom at the crossroads, yearning for zeal, union and harmony!'
+);
+
+var QUIZ = new Array(
+  { t:0, q:'Find the Apex of the Pyramid (1 letter) — where Awakening begins!' },
+  { t:2, q:'Find Tier 3 — where you open the Door to Enlightenment, Faith and Support!' },
+  { t:3, q:'Find Tier 4 (the Tetractys) — dedicated to Goodness, Integrity and Justice!' },
+  { t:4, q:'Find Tier 5 (the Heart with M in the center) — Learning with Mind and Nature!' },
+  { t:5, q:'Find Tier 6 — where you Speak Truth in Unity!' },
+  { t:6, q:'Find the Base of 28 (Tier 7) — crowned with Union (&) and Harmony (★)!' }
+);
+
+var quizMode = false, targetTier = -1, score = 0, curAudio = null, activeRun = false;
+
+
+function clearAll() {
+  document.querySelectorAll('.prow').forEach(function(el) { el.classList.remove('on', 'ok'); });
+  document.querySelectorAll('.pcell').forEach(function(el) { el.classList.remove('cr', 'hub-lit'); });
+}
+
+function showEnCross() {
+  quizMode = false;
+  stopAll();
+  var vert = new Array(
+    { r:0, c:0 },
+    { r:2, c:1 },
+    { r:4, c:2 },
+    { r:6, c:3 }
+  );
+  vert.forEach(function(pt) {
+    var row = document.getElementById('prow_' + pt.r);
+    if (row) {
+      var cell = row.querySelectorAll('.pcell').item(pt.c);
+      if (cell) cell.classList.add(pt.r === 4 ? 'hub-lit' : 'cr');
+    }
+  });
+  var midRow = document.getElementById('prow_4');
+  if (midRow) {
+    midRow.classList.add('on');
+    midRow.querySelectorAll('.pcell').forEach(function(cell, idx) {
+      cell.classList.add(idx === 2 ? 'hub-lit' : 'cr');
+    });
+  }
+  var msg = 'Cross of the English Pyramid (3² + 4² = 5²): Vertical Axis A (Aleph) — E (He) — M (Mem) — Y (Ypsilon) intersects the 5th Heart Tier (K — L — M — N — O) in the central hub M (Life & Mind)!';
+  document.getElementById('banner').innerText = msg;
+  var a = new Audio('voice_pyr_en/cross_en.mp3');
+  curAudio = a;
+  a.play().catch(function() { sayOne(msg); });
+}
+
+
+
+var sleepTimer = null, sleepPause = null, sleepSecs = 0, sleepOn = false, sleepTier = 0;
+
+function fmtSleep(s) {
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+}
+
+function stopSleepLoop() {
+  sleepOn = false;
+  if (sleepTimer) { clearInterval(sleepTimer); sleepTimer = null; }
+  if (sleepPause) { clearTimeout(sleepPause); sleepPause = null; }
+  var btn = document.getElementById('sleep-btn');
+  if (btn) btn.innerText = '🌙 Evening Loop (25m Sleep Timer)';
+}
+
+function runSleepStep() {
+  if (!sleepOn) return;
+  clearAll();
+  var idx = sleepTier;
+  sleepTier = (sleepTier + 1) % 7;
+  var r = document.getElementById('prow_' + idx);
+  if (r) r.classList.add('on');
+  activeTierForMic = idx;
+  var d = DESCS.slice(idx, idx + 1).pop();
+  document.getElementById('banner').innerText = '🌙 [' + fmtSleep(sleepSecs) + '] ' + d;
+
+  try { if (curAudio) { curAudio.pause(); curAudio = null; } } catch(e) {}
+  var a = new Audio('voice_pyr_en/tier_' + idx + '.mp3');
+  curAudio = a;
+  a.volume = (sleepSecs < 60) ? Math.max(0.05, 0.45 * (sleepSecs / 60)) : 0.45;
+  a.onended = function() {
+    if (!sleepOn) return;
+    document.getElementById('banner').innerText = '🌙 [' + fmtSleep(sleepSecs) + '] Pause 4s to repeat mentally...';
+    sleepPause = setTimeout(runSleepStep, 4000);
+  };
+  a.onerror = function() {
+    if (sleepOn) sleepPause = setTimeout(runSleepStep, 3000);
+  };
+  a.play().catch(function() {});
+}
+
+function toggleSleepMode() {
+  if (sleepOn) {
+    stopAll();
+    document.getElementById('banner').innerText = 'Evening loop stopped.';
+    return;
+  }
+  quizMode = false;
+  stopAll();
+  sleepOn = true;
+  sleepTier = 0;
+  sleepSecs = 25 * 60;
+  sleepTimer = setInterval(function() {
+    if (!sleepOn) return;
+    sleepSecs--;
+    var btn = document.getElementById('sleep-btn');
+    if (btn) btn.innerText = '🌙 Stop (' + fmtSleep(sleepSecs) + ')';
+    if (sleepSecs <= 0) {
+      stopAll();
+      document.getElementById('banner').innerText = '🌙 25-minute timer finished. Good night!';
+    }
+  }, 1000);
+  runSleepStep();
+}
+
+
+var activeTierForMic = 0;
+
+
+var micStream = null, scopeRaf = null, audioCtx = null;
+
+function stopScope() {
+  if (scopeRaf) { cancelAnimationFrame(scopeRaf); scopeRaf = null; }
+  if (micStream) {
+    micStream.getTracks().forEach(function(t) { t.stop(); });
+    micStream = null;
+  }
+  if (audioCtx) {
+    try { audioCtx.close(); } catch(e) {}
+    audioCtx = null;
+  }
+  var cv = document.getElementById('scope');
+  if (cv) cv.style.display = 'none';
+}
+
+function startScope() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+    micStream = stream;
+    var cv = document.getElementById('scope');
+    if (!cv) return;
+    cv.style.display = 'block';
+    var ctx = cv.getContext('2d');
+    var AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    var src = audioCtx.createMediaStreamSource(stream);
+    var an = audioCtx.createAnalyser();
+    an.fftSize = 256;
+    src.connect(an);
+    var buf = new Uint8Array(an.frequencyBinCount);
+    function draw() {
+      if (!micStream) return;
+      scopeRaf = requestAnimationFrame(draw);
+      an.getByteTimeDomainData(buf);
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = '#34d399';
+      ctx.beginPath();
+      var slice = cv.width / buf.length;
+      var x = 0;
+      for (var i = 0; i < buf.length; i++) {
+        var v = buf[i] / 128.0;
+        var y = v * cv.height / 2;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        x += slice;
+      }
+      ctx.lineTo(cv.width, cv.height / 2);
+      ctx.stroke();
+    }
+    draw();
+  }).catch(function() {});
+}
+
+function checkPronunciation() {
+  startScope();
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    document.getElementById('banner').innerText = 'Speech recognition is supported in Chrome or Microsoft Edge.';
+    return;
+  }
+  stopAll();
+  var r = document.getElementById('prow_' + activeTierForMic);
+  if (r) r.classList.add('on');
+  var targetFull = DESCS.slice(activeTierForMic, activeTierForMic + 1).pop();
+  var targetPhrase = targetFull.split('—').pop().trim();
+
+  var rec = new SR();
+  rec.lang = 'en-GB';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+
+  var btn = document.getElementById('mic-btn');
+  if (btn) btn.innerText = '🔴 Listening... Speak Tier ' + (activeTierForMic + 1);
+  document.getElementById('banner').innerText = '🎙️ Say aloud: "' + targetPhrase + '"';
+
+  rec.onresult = function(ev) {
+    var said = ev.results[0][0].transcript;
+    var cleanT = targetPhrase.toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean);
+    var cleanS = said.toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean);
+    var hits = 0;
+    cleanT.forEach(function(w) { if (cleanS.indexOf(w) !== -1) hits++; });
+    var pct = cleanT.length ? Math.round((hits / cleanT.length) * 100) : 0;
+    if (r) { r.classList.remove('on'); if (pct >= 70) r.classList.add('ok'); }
+    document.getElementById('banner').innerText = '🎯 Accuracy: ' + pct + '% | You said: "' + said + '" (Target: "' + targetPhrase + '")';
+  };
+  rec.onerror = function(e) {
+    document.getElementById('banner').innerText = 'Mic notice: ' + e.error + '. Check browser microphone permission.';
+  };
+  rec.onend = function() {
+    stopScope();
+    if (btn) btn.innerText = '🎙️ Speak & Check (Mic)';
+  };
+  rec.start();
+}
+
+
+var trActive = false, trIdx = 0, trScore = 0, trCount = 0;
+var keepStream = null, keepCtx = null, keepAn = null, keepBuf = null, keepRaf = null;
+var listeningNow = false, activeFrames = 0, totalFrames = 0;
+
+function stopKeepMic() {
+  listeningNow = false;
+  if (keepRaf) { cancelAnimationFrame(keepRaf); keepRaf = null; }
+  if (keepStream) {
+    keepStream.getTracks().forEach(function(t) { t.stop(); });
+    keepStream = null;
+  }
+  if (keepCtx) { try { keepCtx.close(); } catch(e) {} keepCtx = null; }
+  keepAn = null;
+}
+
+function stopTrainerOnly() {
+  trActive = false;
+  stopKeepMic();
+  var b = document.getElementById('tr-btn');
+  if (b) b.innerText = '🎓 Speech Trainer (Listen → Repeat → Grade)';
+}
+
+function drawTwoTracks() {
+  if (!keepStream || !trActive) return;
+  keepRaf = requestAnimationFrame(drawTwoTracks);
+  var cv = document.getElementById('scope');
+  if (!cv || !keepAn) return;
+  var ctx = cv.getContext('2d');
+  keepAn.getByteTimeDomainData(keepBuf);
+
+  ctx.fillStyle = '#090d16';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  // Дорожка 1 (верхняя): эталон
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (var x = 0; x < cv.width; x++) {
+    var env = Math.sin((x / cv.width) * Math.PI) * Math.sin(x * 0.18) * 11;
+    var y1 = 20 + env;
+    if (x === 0) ctx.moveTo(x, y1); else ctx.lineTo(x, y1);
+  }
+  ctx.stroke();
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = 'bold 11px Georgia';
+  ctx.fillText('1. British Model Wave (Tier ' + (trIdx + 1) + '/7)', 10, 12);
+
+  // Разделитель
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, 36); ctx.lineTo(cv.width, 36); ctx.stroke();
+
+  // Дорожка 2 (нижняя): живой микрофон (постоянно активен)
+  var maxAmp = 0;
+  ctx.strokeStyle = listeningNow ? '#34d399' : '#38bdf8';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  var slice = cv.width / keepBuf.length;
+  var xx = 0;
+  for (var i = 0; i < keepBuf.length; i++) {
+    var amp = Math.abs(keepBuf[i] - 128);
+    if (amp > maxAmp) maxAmp = amp;
+    var y2 = 54 + ((keepBuf[i] - 128) / 128.0) * 24;
+    if (i === 0) ctx.moveTo(xx, y2); else ctx.lineTo(xx, y2);
+    xx += slice;
+  }
+  ctx.stroke();
+
+  if (listeningNow) {
+    totalFrames++;
+    if (maxAmp > 5) activeFrames++;
+  }
+  ctx.fillStyle = listeningNow ? '#34d399' : '#38bdf8';
+  ctx.fillText(listeningNow ? '2. YOUR TURN — SPEAK NOW! (Mic ON)' : '2. Mic Ready (Continuous)', 10, 48);
+}
+
+function startStepTrainer() {
+  if (trActive) {
+    stopAll();
+    document.getElementById('banner').innerText = 'Speech Trainer stopped.';
+    return;
+  }
+  quizMode = false;
+  stopAll();
+  trActive = true;
+  trIdx = 0;
+  trScore = 0;
+  trCount = 0;
+  var b = document.getElementById('tr-btn');
+  if (b) b.innerText = '🔴 Stop Trainer';
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    runTrainerStep();
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+    keepStream = stream;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    keepCtx = new AC();
+    if (keepCtx.state === 'suspended') keepCtx.resume();
+    var src = keepCtx.createMediaStreamSource(stream);
+    keepAn = keepCtx.createAnalyser();
+    keepAn.fftSize = 512;
+    src.connect(keepAn);
+    keepBuf = new Uint8Array(keepAn.fftSize);
+    drawTwoTracks();
+    runTrainerStep();
+  }).catch(function() {
+    runTrainerStep();
+  });
+}
+
+function runTrainerStep() {
+  if (!trActive) return;
+  if (trIdx >= 7) {
+    var avg = trCount ? (trScore / trCount).toFixed(1) : '5.0';
+    document.getElementById('banner').innerText = '🏆 Completed all 7 Tiers! Average Grade: ' + avg + ' / 5.0 (' + trScore + ' pts)';
+    sayOne('Congratulations! All seven tiers completed. Average grade ' + avg + ' out of 5.');
+    stopTrainerOnly();
+    return;
+  }
+  clearAll();
+  listeningNow = false;
+  var r = document.getElementById('prow_' + trIdx);
+  if (r) r.classList.add('on');
+  var full = DESCS[trIdx];
+  var phrase = full.split('—').pop().trim();
+  document.getElementById('banner').innerText = '🎧 Tier ' + (trIdx + 1) + '/7 — Listen: "' + phrase + '"';
+
+  playVoice(trIdx, phrase, function() {
+    if (!trActive) return;
+    activeFrames = 0;
+    totalFrames = 0;
+    listeningNow = true;
+    document.getElementById('banner').innerText = '🎙️ Repeat aloud now (3.5 sec): "' + phrase + '"';
+    setTimeout(function() {
+      if (!trActive) return;
+      listeningNow = false;
+      var ratio = totalFrames ? (activeFrames / totalFrames) : 0.3;
+      var mark = (ratio >= 0.25) ? 5 : (ratio >= 0.10) ? 4 : 3;
+      trCount++;
+      trScore += mark;
+      if (r) { r.classList.remove('on'); r.classList.add('ok'); }
+      var lbl = (mark === 5) ? '⭐ Grade: 5 / 5 (Excellent!)' : (mark === 4) ? '👍 Grade: 4 / 5 (Good!)' : '🔄 Grade: 3 / 5 (Speak louder)';
+      document.getElementById('banner').innerText = lbl + ' → Next Tier...';
+      trIdx++;
+      setTimeout(runTrainerStep, 1800);
+    }, 3600);
+  });
+}
+function stopAll() {
+  stopTrainerOnly();
+  stopScope();
+  stopSleepLoop();
+  activeRun = false;
+  try { if (curAudio) { curAudio.pause(); curAudio = null; } } catch(e) {}
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e) {}
+  clearAll();
+}
+function playVoice(idx, fallback, onDone) {
+try { if (curAudio) { curAudio.pause(); curAudio = null; } } catch(e) {}
+var a = new Audio('voice_pyr_en/tier_' + idx + '.mp3');
+curAudio = a;
+if (onDone) {
+a.onended = function() { if (curAudio === a) onDone(); };
+a.onerror = function() { if (curAudio === a) onDone(); };
+}
+a.play().catch(function() {
+sayOne(fallback);
+if (onDone) setTimeout(onDone, 2800);
+});
+}
+function sayOne(txt) {
+try {
+if (!window.speechSynthesis) return;
+window.speechSynthesis.cancel();
+var u = new SpeechSynthesisUtterance(txt);
+u.lang = 'en-GB';
+u.rate = 0.9;
+window.speechSynthesis.speak(u);
+} catch(e) {}
+}
+function tapTier(idx) {
+if (quizMode && targetTier >= 0) {
+var row = document.getElementById('prow_' + idx);
+if (idx === targetTier) {
+score++;
+clearAll();
+if (row) row.classList.add('ok');
+var msg = 'Correct! Stars: ' + score + '. ' + DESCS.slice(idx, idx + 1).pop();
+document.getElementById('banner').innerText = msg;
+playVoice(idx, msg, nextQuestion);
+} else {
+if (row) row.classList.add('on');
+var qTxt = QUIZ.filter(function(x){return x.t===targetTier;}).pop().q;
+document.getElementById('banner').innerText = 'Try another tier! ' + qTxt;
+sayOne('Try another tier');
+}
+return;
+}
+stopAll();
+var r = document.getElementById('prow_' + idx);
+if (r) r.classList.add('on');
+activeTierForMic = idx;
+  var d = DESCS.slice(idx, idx + 1).pop();
+document.getElementById('banner').innerText = d;
+playVoice(idx, d, null);
+}
+function playPyramid(dir) {
+quizMode = false;
+stopAll();
+activeRun = true;
+var order = (dir === 'up') ? new Array(6,5,4,3,2,1,0) : new Array(0,1,2,3,4,5,6);
+var pos = 0;
+function step() {
+if (!activeRun || pos >= order.length) { clearAll(); return; }
+clearAll();
+var idx = order.slice(pos, pos + 1).pop();
+pos++;
+var r = document.getElementById('prow_' + idx);
+if (r) r.classList.add('on');
+activeTierForMic = idx;
+  var d = DESCS.slice(idx, idx + 1).pop();
+document.getElementById('banner').innerText = d;
+playVoice(idx, d, step);
+}
+step();
+}
+function nextQuestion() {
+if (!quizMode) return;
+clearAll();
+var item = QUIZ.slice(Math.floor(Math.random() * QUIZ.length)).shift();
+targetTier = item.t;
+document.getElementById('banner').innerText = '⭐ Stars: ' + score + ' | ' + item.q;
+sayOne(item.q);
+}
+function startQuiz() {
+stopAll();
+quizMode = true;
+score = 0;
+nextQuestion();
+}
+</script>
+
+<!-- === THE LOST ALPHABET STORY BLOCK (v2) === -->
+<style>
+  #lostStoryModal {
+    max-width: 860px;
+    margin: 22px auto;
+    background: linear-gradient(165deg, #131c31 0%, #0b1120 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 18px;
+    padding: 26px 30px;
+    color: #f8fafc;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    text-align: left;
+    line-height: 1.65;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  #lostStoryModal h2 {
+    color: #fbbf24;
+    margin-top: 0;
+    font-size: 1.45rem;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+    padding-bottom: 10px;
+  }
+  #lostStoryModal h3 {
+    color: #38bdf8;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+  }
+  #lostStoryModal ul {
+    padding-left: 22px;
+    margin: 8px 0 14px;
+  }
+  #lostStoryModal li {
+    margin-bottom: 6px;
+  }
+  .story-highlight {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #fbbf24;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    color: #fef3c7;
+  }
+  .story-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .story-btn {
+    background: #1e293b;
+    color: #fbbf24;
+    border: 1px solid #fbbf24;
+    border-radius: 999px;
+    padding: 7px 15px;
+
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .story-btn:hover {
+    background: #fbbf24;
+    color: #0f172a;
+  }
+</style>
+
+<section id="lostStoryModal" style="display: block;">
+  <h2>📜 What Happened to the English Alphabet? (A Simple Story for Curious Minds)</h2>
+  <div class="story-controls">
+    <button class="story-btn" onclick="speakLostStory()">🔊 Listen to This Story (English Voice)</button>
+    <button class="story-btn" onclick="stopLostStory()">⏹ Stop Voice</button>
+    <button class="story-btn" onclick="toggleLostStory()">▲ Hide / Show Story</button>
+  </div>
+
+  <div id="lostStoryText">
+    <p>Have you ever wondered why the English alphabet begins with <strong>A, B, C, D</strong> — just empty sounds with no meaning of their own?</p>
+
+    <p>Long ago, in the ancient world from which both the Latin alphabet and the Slavic <strong>Azbuka of Cyril the Philosopher</strong> were born, letters were never just empty hooks for sounds. Every single letter had <strong>three living gifts</strong>:</p>
+
+    <ul>
+      <li><strong>1. A Real Name and Image:</strong>
+        <strong>A</strong> (<em>Aleph</em>) meant <strong>Strength and Beginning</strong> — like the Slavic <strong>Az</strong> (<em>“I, the Creator”</em>).
+        <strong>B</strong> (<em>Beth</em>) meant <strong>Home and Shelter</strong> — like <strong>Buki</strong> (<em>“Letters, Foundation”</em>).
+        <strong>G / C</strong> (<em>Gimel</em>) meant <strong>Movement and Journey</strong> — like <strong>Glagol</strong> (<em>“Speak and Act”</em>).
+        <strong>D</strong> (<em>Daleth</em>) meant <strong>Door and Choice</strong> — like <strong>Dobro</strong> (<em>“Goodness, Open Path”</em>).
+      </li>
+      <li><strong>2. A Secret Number:</strong> In ancient times, there were no separate digits like 1, 2, 3. Every letter was also a number! So every word had both a <strong>meaning</strong> and a <strong>mathematical measure</strong>.</li>
+      <li><strong>3. One Connected Story of Wisdom:</strong> When read in order from start to finish, the ancient letters formed a single, continuous message teaching a child how to live with courage, kindness, and clear thought.</li>
+    </ul>
+
+    <h3>What Was Lost — and What Was Saved?</h3>
+    <p>Over the centuries, as the Latin alphabet traveled across Europe and became the modern English alphabet, <strong>it kept the outer shell (the sounds), but dropped the inner treasures</strong>:</p>
+    <ul>
+      <li>The letters lost their <strong>names</strong> (turning into empty sounds: <em>“ay, bee, see, dee…”</em>);</li>
+      <li>The letters lost their <strong>numbers</strong> (which were replaced by clunky Roman numerals);</li>
+      <li>And the alphabet lost its <strong>connected story</strong>. Because the letters no longer spoke for themselves, later teachers (like in the 1690 <em>New England Primer</em>) had to invent outside rhymes — often full of fear and guilt, starting with <em>“In Adam’s fall, we sinned all”</em> — just to help children memorize them.</li>
+    </ul>
+
+    <div class="story-highlight">
+      Meanwhile, in the 9th century, the great scholar and mathematician <strong>Cyril the Philosopher</strong> carefully preserved all three ancient gifts inside the <strong>Slavic Azbuka</strong>:<br>
+      Every letter kept its <strong>living name</strong>, its <strong>number</strong>, and its place in <strong>one continuous, life-affirming message</strong>:<br>
+      <strong>“I Know Letters — Speak and Do Good — Live Joyfully on Earth…”</strong> (<em>Az Buki Vedi — Glagol Dobro Est — Zhivite Zelo Zemlia…</em>).
+    </div>
+
+    <h3>Why Does This Matter Today?</h3>
+    <p>We are not here to judge another tradition — every language has its own path. Yet by placing the <strong>Pyramid of Wisdom</strong> beside your own alphabet, you can rediscover what was forgotten: <strong>that words are not just noise on a screen — they are geometry, measure, and light that can either scatter your mind or build an unshakable inner shield.</strong></p>
+  </div>
+</section>
+
+<script>
+  function toggleLostStory() {
+    const el = document.getElementById('lostStoryModal');
+    if (!el) return;
+    el.style.display = (el.style.display === 'none') ? 'block' : 'none';
+    if (el.style.display === 'block') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function speakLostStory() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const textEl = document.getElementById('lostStoryText');
+    const utter = new SpeechSynthesisUtterance(textEl.innerText);
+    utter.lang = 'en-US';
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function stopLostStory() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+</script>
+
+
+<script>
+
+(function() {
+  window.addEventListener("load", function() {
+    const sndBtn = document.getElementById("en-snd-btn");
+    if (sndBtn && sndBtn.parentElement) {
+      const pedBtn = document.createElement("button");
+      pedBtn.type = "button";
+      pedBtn.id = "en-ped-btn";
+      pedBtn.className = "en-btn";
+      pedBtn.textContent = "For Parents & Educators";
+      pedBtn.onclick = function() {
+        const box = document.getElementById("en-ped-box");
+        if (!box) return;
+        const show = box.style.display === "none";
+        box.style.display = show ? "block" : "none";
+        pedBtn.classList.toggle("on", show);
+      };
+      sndBtn.parentElement.appendChild(pedBtn);
+    }
+
+    const questBox = document.getElementById("en-quest-box");
+    if (questBox && questBox.parentElement) {
+      const pedBox = document.createElement("div");
+      pedBox.id = "en-ped-box";
+      pedBox.style.display = "none";
+      pedBox.style.padding = "9px 12px";
+      pedBox.style.marginBottom = "8px";
+      pedBox.style.background = "rgba(22, 36, 48, 0.96)";
+      pedBox.style.border = "1px solid #38bdf8";
+      pedBox.style.borderRadius = "8px";
+      pedBox.style.color = "#e0f2fe";
+      pedBox.style.fontSize = "12px";
+      pedBox.style.lineHeight = "1.45";
+
+      const e1 = document.createElement("div");
+      e1.style.fontWeight = "bold";
+      e1.style.color = "#7dd3fc";
+      e1.style.marginBottom = "4px";
+      e1.textContent = "For Parents & Educators (Cognitive & Neuro-Linguistic Principle):";
+
+      const e2 = document.createElement("div");
+      e2.style.marginBottom = "4px";
+      e2.textContent = "1. Cultural Matrix & Neuroplasticity: A child's developing neural network is shaped by the symbolic environment around it. The Wisdom Pyramid offers a structured hierarchy of meaning instead of fragmented screen noise.";
+
+      const e3 = document.createElement("div");
+      e3.style.marginBottom = "4px";
+      e3.textContent = "2. Multimodal Integration (Sight + Sound + Action): Combining visual light paths, pure Pythagorean 432 Hz intervals (bell chimes & sacred chant), and active motor response builds deep associative pathways.";
+
+      const e4 = document.createElement("div");
+      e4.textContent = "3. Shared Semantic Space & Holistic Reading: Children learn to grasp whole phrases as unified visual-musical patterns (gestalts), laying the foundation for calm focus and speed reading.";
+
+      pedBox.appendChild(e1);
+      pedBox.appendChild(e2);
+      pedBox.appendChild(e3);
+      pedBox.appendChild(e4);
+      questBox.parentElement.insertBefore(pedBox, questBox);
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
+<script>
+
+(function() {
+  const PHRASES = [
+    {
+      key: "spirits",
+      title: "1. SPIRITS ARE NOT FINELY TOUCHED",
+      sub: "W. Shakespeare (Measure for Measure, Act I)",
+      color: "#38bdf8",
+      letters: ["S","P","I","R","I","T","S","A","R","E","N","O","T","F","I","N","E","L","Y","T","O","U","C","H","E","D"]
+    },
+    {
+      key: "issues",
+      title: "2. BUT TO FINE ISSUES",
+      sub: "Purpose & noble resonance of the mind",
+      color: "#fbbf24",
+      letters: ["B","U","T","T","O","F","I","N","E","I","S","S","U","E","S"]
+    },
+    {
+      key: "balance",
+      title: "3. KNOW THYSELF & HOLD BALANCE",
+      sub: "Clarity, poise and self-mastery",
+      color: "#34d399",
+      letters: ["K","N","O","W","T","H","Y","S","E","L","F","&","H","O","L","D","B","A","L","A","N","C","E"]
+    },
+    {
+      key: "crown",
+      title: "4. VICTORY & WISDOM CROWN UNITY ★",
+      sub: "Base Tier 7 (28): V • W • X • Y • Z • & • ★",
+      color: "#f43f5e",
+      letters: ["V","W","X","Y","Z","&","★"]
+    }
+  ];
+
+  const TIER_BASE = {1:864, 2:648, 3:576, 4:432, 5:324, 6:288, 7:216};
+  const COL_RATIOS = [1, 9/8, 5/4, 3/2, 5/3, 2, 9/4];
+  const TIMBRES = [
+    { id: "bell", label: "Timbre: Bell Chime" },
+    { id: "chant", label: "Timbre: Sacred Chant" },
+    { id: "string", label: "Timbre: String / Piano" }
+  ];
+
+  let soundOn = true;
+  let timbreIdx = 0;
+  let tempo = 1.0;
+  let lastChantFreq = null;
+  let ctx = null;
+  let timer = null;
+  let questOn = false;
+  let questPhraseIdx = 0;
+  let questStep = 0;
+  let tileMap = new Map();
+  let activeSegKey = "all";
+
+  function ensureAudio() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+  }
+
+  function playFreq(freq, isBlagovest, isErr) {
+    if (!soundOn) return;
+    try {
+      ensureAudio();
+      const now = ctx.currentTime;
+      if (isErr) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(162, now);
+        g.gain.setValueAtTime(0.12, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+        return;
+      }
+      const mode = TIMBRES[timbreIdx].id;
+      if (mode === "bell") {
+        const parts = isBlagovest
+          ? [{r:0.5,a:0.26,d:2.1},{r:1.0,a:0.22,d:1.8},{r:1.2,a:0.10,d:1.3},{r:1.5,a:0.12,d:1.4},{r:2.0,a:0.08,d:1.0}]
+          : [{r:1.0,a:0.20,d:1.6},{r:1.2,a:0.09,d:1.1},{r:1.5,a:0.11,d:1.2},{r:2.0,a:0.07,d:0.9}];
+        parts.forEach(function(p) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq * p.r, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(p.a, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0005, now + p.d);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + p.d + 0.05);
+        });
+      } else if (mode === "chant") {
+        const osc = ctx.createOscillator();
+        const harm = ctx.createOscillator();
+        const g = ctx.createGain();
+        const hg = ctx.createGain();
+        osc.type = "triangle";
+        harm.type = "sine";
+        const startF = lastChantFreq || freq;
+        osc.frequency.setValueAtTime(startF, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.14);
+        harm.frequency.setValueAtTime(startF * 2, now);
+        harm.frequency.exponentialRampToValueAtTime(freq * 2, now + 0.14);
+        hg.gain.setValueAtTime(0.11, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.24, now + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.68);
+        osc.connect(g);
+        harm.connect(hg);
+        hg.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        harm.start(now);
+        osc.stop(now + 0.72);
+        harm.stop(now + 0.72);
+        lastChantFreq = freq;
+      } else {
+        const osc = ctx.createOscillator();
+        const sub = ctx.createOscillator();
+        const g = ctx.createGain();
+        const sg = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        sub.type = "triangle";
+        sub.frequency.setValueAtTime(freq / 2, now);
+        sg.gain.setValueAtTime(0.16, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.24, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.52);
+        osc.connect(g);
+        sub.connect(sg);
+        sg.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + 0.55);
+        sub.stop(now + 0.55);
+      }
+    } catch (e) {}
+  }
+
+  function drawOverlay(filterKey, limitSteps) {
+    const svg = document.getElementById("en-svg-overlay");
+    if (!svg) return;
+    svg.innerHTML = "";
+    tileMap.forEach(function(item) { item.el.classList.remove("en-tile-bright"); });
+
+    const list = filterKey === "all" ? PHRASES : PHRASES.filter(function(p) { return p.key === filterKey; });
+    let count = 0;
+    let lastPt = null;
+    let lastCol = "#fde047";
+
+    list.forEach(function(ph, pIdx) {
+      const pts = [];
+      const off = (pIdx - 1.5) * 2.5;
+      ph.letters.forEach(function(ch) {
+        if (limitSteps !== null && limitSteps !== undefined && Math.max(0, count - limitSteps) != 0) return;
+        if (limitSteps !== null && limitSteps !== undefined && count == limitSteps) return;
+        const item = tileMap.get(ch);
+        if (item) {
+          const r = item.el.getBoundingClientRect();
+          const px = r.left + r.width / 2 + off;
+          const py = r.top + r.height / 2 + off;
+          pts.push(px + "," + py);
+          lastPt = { x: px, y: py };
+          lastCol = ph.color;
+          item.el.classList.add("en-tile-bright");
+        }
+        count++;
+      });
+      if (pts.at(1)) {
+        const poly = document.createElementNS("http://w3.org", "polyline");
+        poly.setAttribute("points", pts.join(" "));
+        poly.setAttribute("fill", "none");
+        poly.setAttribute("stroke", ph.color);
+        poly.setAttribute("stroke-width", filterKey === "all" ? "3" : "4.5");
+        poly.setAttribute("stroke-linecap", "round");
+        poly.setAttribute("stroke-linejoin", "round");
+        poly.setAttribute("opacity", "0.92");
+        svg.appendChild(poly);
+      }
+    });
+
+    if (lastPt && limitSteps !== null && limitSteps !== undefined && !questOn) {
+      const dot = document.createElementNS("http://w3.org", "circle");
+      dot.setAttribute("cx", lastPt.x);
+      dot.setAttribute("cy", lastPt.y);
+      dot.setAttribute("r", "7");
+      dot.setAttribute("fill", "#ffffff");
+      dot.setAttribute("stroke", lastCol);
+      dot.setAttribute("stroke-width", "3");
+      svg.appendChild(dot);
+    }
+  }
+
+  function makeBtn(id, text, isOn) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.id = id;
+    b.className = isOn ? "en-btn on" : "en-btn";
+    b.textContent = text;
+    return b;
+  }
+
+  function initEnPhrases() {
+  const svg = document.createElementNS("w3.org", "svg");
+svg.id = "en-svg-overlay";
+document.body.appendChild(svg);
+const validGlyphs = new Set([
+"A","B","C","D","E","F","G","H","I","J","K","L","M","N",
+"O","P","Q","R","S","T","U","V","W","X","Y","Z","&","★"
+]);
+const candidates = [];
+document.querySelectorAll("div, button").forEach(function(el) {
+if (el.children.length === 2 || el.children.length === 1) {
+const firstTxt = (el.children.item(0).textContent || "").trim();
+if (validGlyphs.has(firstTxt) && el.offsetWidth && el.offsetHeight) {
+candidates.push(el);
+}
+}
+});
+const rowsMap = new Map();
+candidates.forEach(function(el) {
+const topKey = Math.round(el.getBoundingClientRect().top / 20) * 20;
+if (!rowsMap.has(topKey)) rowsMap.set(topKey, []);
+rowsMap.get(topKey).push(el);
+});
+const sortedRows = Array.from(rowsMap.entries())
+.sort(function(a, b) { return a.at(0) - b.at(0); })
+.map(function(entry) {
+return entry.at(1).sort(function(a, b) {
+return a.getBoundingClientRect().left - b.getBoundingClientRect().left;
+});
+})
+.filter(function(arr) { return arr.length === 1 || arr.length === 2 || arr.length === 3 || arr.length === 4 || arr.length === 5 || arr.length === 6 || arr.length === 7; });
+sortedRows.forEach(function(rowTiles, rIdx) {
+const tierNum = rIdx + 1;
+const base = TIER_BASE[tierNum] || 432;
+const rowParent = rowTiles.at(0).parentElement;
+const tierItems = [];
+rowTiles.forEach(function(el, cIdx) {
+const glyph = (el.children.item(0).textContent || "").trim();
+const freq = Math.round(base * (COL_RATIOS[cIdx] || 1));
+const item = { el: el, glyph: glyph, freq: freq, tierNum: tierNum };
+tileMap.set(glyph, item);
+tierItems.push(item);
+el.addEventListener("click", function() {
+if (!questOn) {
+playFreq(freq, cIdx === 0, false);
+el.classList.add("en-tile-bright");
+setTimeout(function() { drawOverlay(activeSegKey, null); }, 420);
+setStatus("Tier " + tierNum + " • " + glyph + " • " + freq + " Hz");
+return;
+}
+const ph = PHRASES[questPhraseIdx];
+if (!ph || questStep == ph.letters.length) return;
+if (glyph === ph.letters[questStep]) {
+playFreq(freq, questStep === 0, false);
+questStep++;
+drawOverlay(ph.key, questStep);
+updateQuestBanner();
+} else {
+playFreq(162, false, true);
+}
+});
+});
+if (rowParent) {
+const lBtn = document.createElement("span");
+lBtn.className = "en-tier-btn";
+lBtn.textContent = "►";
+lBtn.title = "Tier " + tierNum + " Ascending Chord";
+lBtn.onclick = function(e) {
+e.stopPropagation();
+lastChantFreq = null;
+tierItems.forEach(function(it, i) {
+setTimeout(function() {
+playFreq(it.freq, i === 0, false);
+it.el.classList.add("en-tile-bright");
+setTimeout(function() { it.el.classList.remove("en-tile-bright"); }, 1100);
+}, Math.round(i * 85 / tempo));
+});
+setStatus("CHORD Tier " + tierNum + " ► (" + tierItems.length + " bells)");
+};
+const rBtn = document.createElement("span");
+rBtn.className = "en-tier-btn";
+rBtn.textContent = "◄";
+rBtn.title = "Tier " + tierNum + " Descending Chord";
+rBtn.onclick = function(e) {
+e.stopPropagation();
+lastChantFreq = null;
+const rev = tierItems.slice().reverse();
+rev.forEach(function(it, i) {
+setTimeout(function() {
+playFreq(it.freq, i === rev.length - 1, false);
+it.el.classList.add("en-tile-bright");
+setTimeout(function() { it.el.classList.remove("en-tile-bright"); }, 1100);
+}, Math.round(i * 85 / tempo));
+});
+setStatus("CHORD Tier " + tierNum + " ◄ (" + rev.length + " bells)");
+};
+rowParent.insertBefore(lBtn, rowParent.firstChild);
+rowParent.appendChild(rBtn);
+}
+});
+const panel = document.createElement("div");
+panel.id = "en-phrases-panel";
+const ctrlRow = document.createElement("div");
+ctrlRow.className = "en-ctrl-row";
+const btnShowAll = makeBtn("en-show-all", "Show All Phrases", true);
+const btnRayAll = makeBtn("en-ray-all", "Trace Light Beam", false);
+const btnQuest = makeBtn("en-quest-btn", "Quest: Trace Yourself", false);
+const btnTimbre = makeBtn("en-timbre-btn", "Timbre: Bell Chime", true);
+const btnSnd = makeBtn("en-snd-btn", "432 Hz: ON", true);
+const lblTempo = document.createElement("span");
+lblTempo.style.fontSize = "12px";
+lblTempo.textContent = "Tempo:";
+const slider = document.createElement("input");
+slider.type = "range";
+slider.min = "0.4";
+slider.max = "2.2";
+slider.step = "0.1";
+slider.value = "1.0";
+slider.style.width = "90px";
+slider.style.accentColor = "#f59e0b";
+slider.style.cursor = "pointer";
+const valTempo = document.createElement("span");
+valTempo.style.fontSize = "12px";
+valTempo.style.color = "#86efac";
+valTempo.style.fontFamily = "monospace";
+valTempo.textContent = "1.0x";
+const statusDiv = document.createElement("div");
+statusDiv.id = "en-status";
+statusDiv.style.fontSize = "12px";
+statusDiv.style.color = "#86efac";
+statusDiv.style.fontFamily = "monospace";
+statusDiv.style.marginLeft = "6px";
+statusDiv.textContent = "432 Hz Tuning Ready";
+ctrlRow.appendChild(btnShowAll);
+ctrlRow.appendChild(btnRayAll);
+ctrlRow.appendChild(btnQuest);
+ctrlRow.appendChild(btnTimbre);
+ctrlRow.appendChild(btnSnd);
+ctrlRow.appendChild(lblTempo);
+ctrlRow.appendChild(slider);
+ctrlRow.appendChild(valTempo);
+ctrlRow.appendChild(statusDiv);
+const questBox = document.createElement("div");
+questBox.id = "en-quest-box";
+questBox.style.display = "none";
+questBox.style.padding = "7px 10px";
+questBox.style.marginBottom = "8px";
+questBox.style.background = "rgba(14,52,74,0.85)";
+questBox.style.border = "1px solid #38bdf8";
+questBox.style.borderRadius = "8px";
+questBox.style.color = "#e0f2fe";
+questBox.style.fontSize = "13px";
+const cardsWrap = document.createElement("div");
+cardsWrap.className = "en-cards-grid";
+PHRASES.forEach(function(ph, idx) {
+const card = document.createElement("div");
+card.className = "en-phrase-card";
+card.style.borderLeftColor = ph.color;
+const tEl = document.createElement("div");
+tEl.style.fontWeight = "bold";
+tEl.style.fontSize = "12.5px";
+tEl.style.color = ph.color;
+tEl.textContent = ph.title;
+const sEl = document.createElement("div");
+sEl.style.fontSize = "11px";
+sEl.style.color = "#cbd5e1";
+sEl.style.margin = "2px 0";
+sEl.textContent = ph.sub;
+const pEl = document.createElement("div");
+pEl.style.fontSize = "10.5px";
+pEl.style.color = "#94a3b8";
+pEl.style.fontFamily = "monospace";
+pEl.textContent = ph.letters.join(" • ");
+card.appendChild(tEl);
+card.appendChild(sEl);
+card.appendChild(pEl);
+card.onclick = function() { playPhrase(idx); };
+cardsWrap.appendChild(card);
+});
+panel.appendChild(ctrlRow);
+panel.appendChild(questBox);
+panel.appendChild(cardsWrap);
+// Ставим панель прямо перед верхним рядом Пирамиды (над буквой A), чтобы всё было на одном экране
+const firstTierParent = sortedRows.at(0) ? sortedRows.at(0).at(0).parentElement : null;
+const pyramidBox = firstTierParent ? firstTierParent.parentElement : null;
+if (pyramidBox && pyramidBox.parentElement) {
+pyramidBox.parentElement.insertBefore(panel, pyramidBox);
+} else {
+document.body.insertBefore(panel, document.body.firstChild);
+}
+btnShowAll.onclick = function() {
+if (timer) clearInterval(timer);
+questOn = false;
+questBox.style.display = "none";
+btnQuest.classList.remove("on");
+activeSegKey = "all";
+drawOverlay("all", null);
+};
+btnRayAll.onclick = function() {
+if (timer) clearInterval(timer);
+questOn = false;
+questBox.style.display = "none";
+btnQuest.classList.remove("on");
+activeSegKey = "all";
+lastChantFreq = null;
+const seq = [];
+PHRASES.forEach(function(ph) {
+ph.letters.forEach(function(ch, i) { seq.push({ ch: ch, first: i === 0 }); });
+});
+let step = 1;
+drawOverlay("all", step);
+const it0 = tileMap.get(seq.at(0).ch);
+if (it0) playFreq(it0.freq, true, false);
+timer = setInterval(function() {
+step++;
+drawOverlay("all", step);
+const entry = seq.at(step - 1);
+if (entry) {
+const it = tileMap.get(entry.ch);
+if (it) {
+playFreq(it.freq, entry.first, false);
+setStatus("Tier " + it.tierNum + " • " + it.glyph + " (" + it.freq + " Hz)");
+}
+}
+if (step == seq.length) {
+clearInterval(timer);
+setTimeout(function() { drawOverlay("all", null); }, 450);
+}
+}, Math.round(250 / tempo));
+};
+btnQuest.onclick = function() {
+if (timer) clearInterval(timer);
+questOn = !questOn;
+this.classList.toggle("on", questOn);
+if (!questOn) {
+questBox.style.display = "none";
+drawOverlay("all", null);
+return;
+}
+questStep = 0;
+questBox.style.display = "block";
+drawOverlay(PHRASES[questPhraseIdx].key, 0);
+updateQuestBanner();
+};
+btnTimbre.onclick = function() {
+timbreIdx = (timbreIdx + 1) % TIMBRES.length;
+lastChantFreq = null;
+this.textContent = TIMBRES[timbreIdx].label;
+setStatus("Active: " + TIMBRES[timbreIdx].label);
+};
+btnSnd.onclick = function() {
+soundOn = !soundOn;
+this.textContent = soundOn ? "432 Hz: ON" : "432 Hz: OFF";
+this.classList.toggle("on", soundOn);
+};
+slider.oninput = function() {
+tempo = parseFloat(this.value) || 1.0;
+valTempo.textContent = tempo.toFixed(1) + "x";
+};
+setTimeout(function() { drawOverlay("all", null); }, 120);
+}
+function setStatus(txt) {
+const el = document.getElementById("en-status");
+if (el) el.textContent = txt;
+}
+function updateQuestBanner() {
+const ph = PHRASES[questPhraseIdx];
+const box = document.getElementById("en-quest-box");
+if (!ph || !box) return;
+if (questStep == ph.letters.length) {
+box.textContent = "★ Bravo! Phrase completed: " + ph.title;
+box.style.color = "#86efac";
+return;
+}
+box.style.color = "#e0f2fe";
+box.textContent = ph.title + " [" + (questStep + 1) + "/" + ph.letters.length + "] — click tile: " + ph.letters[questStep];
+}
+function playPhrase(idx) {
+if (timer) clearInterval(timer);
+const ph = PHRASES[idx];
+if (!ph) return;
+activeSegKey = ph.key;
+lastChantFreq = null;
+if (questOn) {
+questPhraseIdx = idx;
+questStep = 0;
+drawOverlay(ph.key, 0);
+updateQuestBanner();
+return;
+}
+let step = 1;
+drawOverlay(ph.key, step);
+const it0 = tileMap.get(ph.letters.at(0));
+if (it0) playFreq(it0.freq, true, false);
+timer = setInterval(function() {
+step++;
+drawOverlay(ph.key, step);
+const ch = ph.letters.at(step - 1);
+if (ch) {
+const it = tileMap.get(ch);
+if (it) {
+playFreq(it.freq, false, false);
+setStatus(ph.title + " • " + it.glyph + " (" + it.freq + " Hz)");
+}
+}
+if (step == ph.letters.length) {
+clearInterval(timer);
+setTimeout(function() { drawOverlay(ph.key, null); }, 400);
+}
+}, Math.round(250 / tempo));
+}
+window.addEventListener("resize", function() {
+if (questOn) drawOverlay(PHRASES[questPhraseIdx].key, questStep);
+else drawOverlay(activeSegKey, null);
+});
+window.addEventListener("scroll", function() {
+if (questOn) drawOverlay(PHRASES[questPhraseIdx].key, questStep);
+else drawOverlay(activeSegKey, null);
+});
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", initEnPhrases);
+} else {
+initEnPhrases();
+}
+})();
+
+</script>
+</body>
+</html>
